@@ -478,6 +478,23 @@ section { padding: var(--space-section) 0; scroll-margin-top: 80px; }
   max-width: 880px;
   margin: 0 auto;
 }
+/* アプリが6本に増えたので小さめのカードを3列で並べる（2026-11-12）。サイト制作の例は2列のまま */
+.products .grid.two {
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  max-width: none;
+}
+.products .product { padding: 22px; gap: 12px; border-radius: 14px; }
+.products .product .work-thumb { margin-bottom: 4px; }
+.products .product .top { gap: 12px; align-items: center; }
+.products .product .mono.logo,
+.products .product .mono.logo img { width: 38px; height: 38px; }
+.products .product .name { font-size: 17px; }
+.products .product .domain { font-size: 10.5px; letter-spacing: 0.08em; margin-top: 3px; }
+.products .product .status { font-size: 10px; padding: 3px 9px; letter-spacing: 0.16em; }
+.products .product p { font-size: 13.5px; line-height: 1.7; }
+.products .product .meta { margin-top: 0; font-size: 11.5px; gap: 10px; }
+.products .product .open { padding-top: 2px; font-size: 12px; }
 /* 聞き流し（Spotify / YouTube）導線。旧 app-tile の tile-media から移設 */
 .apps-media {
   margin: 44px auto 0;
@@ -1040,8 +1057,8 @@ button:focus-visible {
   }
   header.site nav ul li:last-child a { border-bottom: none; }
   .about .pillars { grid-template-columns: 1fr; }
-  .products .grid.two,
   .works .grid.two { grid-template-columns: 1fr; }
+  .products .grid.two { grid-template-columns: repeat(2, 1fr); gap: 16px; }
   .service .strengths { grid-template-columns: 1fr; gap: 32px; }
   section { padding: 72px 0; }
   .products,
@@ -1064,6 +1081,14 @@ button:focus-visible {
 @media (max-width: 520px) {
   .product { padding: 26px 22px; }
   .product .domain { letter-spacing: 0.06em; }
+}
+
+/* スマホ: アプリは画面写真を外し、1列の短いカードにする（6本が縦に長くならないように） */
+@media (max-width: 600px) {
+  .products .grid.two { grid-template-columns: 1fr; gap: 12px; }
+  .products .product { padding: 16px 18px; gap: 8px; }
+  .products .product .work-thumb { display: none; }
+  .products .product .open { display: none; }
 }
 
 @media (max-width: 420px) {
@@ -1223,7 +1248,7 @@ button:focus-visible {
           <span class="kicker">Apps</span>
           <h2 data-en="Apps we build">アプリ</h2>
         </div>
-        <p class="works-lead reveal" data-en="All of these apps are developed in-house and available on the App Store, Google Play and the web.<br class='pc-only'>We also take on app development, from idea to release.">アプリはすべて自社開発で、<span style="white-space:nowrap">App Store</span>・<span style="white-space:nowrap">Google Play</span>・Web で公開中。<br class="pc-only">アプリ制作（企画から公開まで）も承ります。</p>
+        <p class="works-lead reveal" data-en="All of these apps are developed in-house and available on Google Play and the web, with App Store versions released in turn.<br class='pc-only'>We also take on app development, from idea to release.">アプリはすべて自社開発で、<span style="white-space:nowrap">Google Play</span>・Web で公開中（<span style="white-space:nowrap">App Store</span> も順次公開）。<br class="pc-only">アプリ制作（企画から公開まで）も承ります。</p>
         <div class="grid two">
 
           <a class="product reveal" href="https://1architectexam.com" target="_blank" rel="noopener" aria-label="建築資格工房を新規タブで開く">
@@ -1298,6 +1323,44 @@ button:focus-visible {
               <span data-en="Home garden">家庭菜園</span>
               <span data-en="Planner">畑づくり</span>
               <span>Android / iOS / Web</span>
+            </div>
+            <span class="open" data-en="Open &rarr;">開く &rarr;</span>
+          </a>
+
+          <a class="product reveal" href="https://ictcertlab.vercel.app" target="_blank" rel="noopener" aria-label="ICTCertLab を新規タブで開く">
+            <img class="work-thumb" src="assets/app-ictcert.jpg?v=1" alt="ICTCertLab のホーム画面" loading="lazy" width="860" height="538">
+            <div class="top">
+              <span class="mono logo" aria-hidden="true"><img src="assets/ictcertlab-mark.png?v=1" alt="" width="46" height="46" loading="lazy"></span>
+              <div class="head">
+                <h3 class="name">ICTCertLab</h3>
+                <div class="domain">ICTCERTLAB.VERCEL.APP</div>
+              </div>
+              <span class="status live">Live</span>
+            </div>
+            <p data-en="Multiple-choice quizzes for 12 IT certifications &mdash; AWS, Azure, CompTIA, Cisco CCNA, PMP and more &mdash; with 6,700+ original questions, spaced review of your mistakes and full-length mock exams.">AWS・Azure・CompTIA・CCNA・PMP など12資格、6,700問以上の4択クイズ。間違えた問題の出し直しと、本番形式の模試つき。</p>
+            <div class="meta">
+              <span data-en="Exam prep">資格学習</span>
+              <span data-en="IT certifications">IT資格</span>
+              <span>Android / Web</span>
+            </div>
+            <span class="open" data-en="Open &rarr;">開く &rarr;</span>
+          </a>
+
+          <a class="product reveal" href="https://kodomo-koubou.vercel.app" target="_blank" rel="noopener" aria-label="子ども工房を新規タブで開く">
+            <img class="work-thumb" src="assets/app-kodomo.jpg?v=1" alt="子ども工房のホーム画面" loading="lazy" width="860" height="538">
+            <div class="top">
+              <span class="mono logo" aria-hidden="true"><img src="assets/kodomo-koubou-mark.png?v=1" alt="" width="46" height="46" loading="lazy"></span>
+              <div class="head">
+                <h3 class="name">子ども工房</h3>
+                <div class="domain">KODOMO-KOUBOU.VERCEL.APP</div>
+              </div>
+              <span class="status live">Live</span>
+            </div>
+            <p data-en="Keep your child&rsquo;s artwork and crafts as photos and voice recordings. Display the real thing at home, or keep it in the gallery and let it go &mdash; and share the gallery with family.">子どもの工作や絵を、写真と声で残すアプリ。実物は飾るか、作品集に残して片づけるかを選ぶだけ。家族とも共有できます。</p>
+            <div class="meta">
+              <span data-en="Parenting">子育て</span>
+              <span data-en="Art gallery">作品集</span>
+              <span>Android / Web</span>
             </div>
             <span class="open" data-en="Open &rarr;">開く &rarr;</span>
           </a>
@@ -1488,6 +1551,8 @@ button:focus-visible {
         <a href="https://play.google.com/store/apps/details?id=com.ytechkoubou.englishapp" target="_blank" rel="noopener" data-en="English Koubou (Google Play)">English工房（Google Play）</a>
         <a href="https://play.google.com/store/apps/details?id=com.ytechkoubou.hugkoubou" target="_blank" rel="noopener" data-en="Hugtime Grow (Google Play)">Hugtime Grow（Google Play）</a>
           <a href="https://play.google.com/store/apps/details?id=com.ytechkoubou.kitchengarden" target="_blank" rel="noopener" data-en="Saien Koubou (Google Play)">菜園工房（Google Play）</a>
+          <a href="https://play.google.com/store/apps/details?id=com.ytechkoubou.ictcertlab" target="_blank" rel="noopener" data-en="ICTCertLab (Google Play)">ICTCertLab（Google Play）</a>
+          <a href="https://play.google.com/store/apps/details?id=com.ytechkoubou.kodomo" target="_blank" rel="noopener" data-en="Kodomo Koubou (Google Play)">子ども工房（Google Play）</a>
           <a href="https://apps.apple.com/app/id6813001357" target="_blank" rel="noopener" data-en="Architect Exam (App Store)">建築資格工房（App Store）</a>
           <a href="https://apps.apple.com/app/id6817377397" target="_blank" rel="noopener" data-en="English Koubou (App Store)">English工房（App Store）</a>
           <a href="https://apps.apple.com/app/id6827926984" target="_blank" rel="noopener" data-en="Hugtime Grow (App Store)">Hugtime Grow（App Store）</a>
@@ -1547,7 +1612,9 @@ button:focus-visible {
         { name: '建築資格工房', url: 'https://1architectexam.com', icon: 'assets/kenchiku-mark.png' },
         { name: 'English工房', url: 'https://english-koubou.vercel.app', icon: 'assets/english-koubou-mark.svg' },
         { name: 'Hugtime Grow', url: 'https://hug-koubou.vercel.app', icon: 'assets/hugtime-grow-mark.png?v=1' },
-        { name: '菜園工房', url: 'https://saien-koubou.vercel.app', icon: 'assets/saien-koubou-mark.png?v=1' }
+        { name: '菜園工房', url: 'https://saien-koubou.vercel.app', icon: 'assets/saien-koubou-mark.png?v=1' },
+        { name: 'ICTCertLab', url: 'https://ictcertlab.vercel.app', icon: 'assets/ictcertlab-mark.png?v=1' },
+        { name: '子ども工房', url: 'https://kodomo-koubou.vercel.app', icon: 'assets/kodomo-koubou-mark.png?v=1' }
       ];
       var ICONS = {};
       PRODUCTS.forEach(function (p) { if (p.icon) { var im = new Image(); im.onload = function () { if (typeof wake === 'function') { wake(); } }; im.src = p.icon; ICONS[p.icon] = im; } });
