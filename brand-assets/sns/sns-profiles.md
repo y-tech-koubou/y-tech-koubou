@@ -12,7 +12,7 @@
 | 表示名 | Yテック工房 |
 | アイコン | `brand-assets/sns/avatar-1024.png`（= `logo-primary.png` の1024pxリサイズ。avatar-source.html の簡易マークは廃止） |
 | リンク | https://y-tech-koubou.com |
-| メール | kichiyakoushou@gmail.com |
+| メール | ytech.koubou@gmail.com |
 
 ## X (Twitter)
 
@@ -20,7 +20,7 @@
 - 自己紹介（160字以内）:
 
 ```
-IT × 建築 × 海外。三つが交わるところにしか生まれないツールをつくる個人工房です。建築資格工房・English工房・AI工房などの学習アプリを開発・運営。アプリ・Webサイト制作も承ります。
+IT × 建築 × 海外の個人工房です。建築資格工房・English工房・AI工房などの学習アプリを開発・運営。アプリ・Webサイト制作も承ります。
 ```
 
 - 初回投稿（ハッシュタグ2〜3個・リンクは末尾に1つ）:
@@ -38,8 +38,7 @@ https://y-tech-koubou.com
 - 自己紹介（150字以内・改行可）:
 
 ```
-IT × 建築 × 海外
-三つが交わるところにしか生まれないツールをつくる個人工房
+IT × 建築 × 海外の個人工房
 ▷ 建築資格工房 / English工房 / AI工房
 ▷ アプリ・Webサイト制作も承ります
 ```
