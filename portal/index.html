@@ -495,9 +495,6 @@ section { padding: var(--space-section) 0; scroll-margin-top: 80px; }
 .products .product p { font-size: 13.5px; line-height: 1.7; }
 .products .product .meta { margin-top: 0; font-size: 11.5px; gap: 10px; }
 .products .product .open { padding-top: 2px; font-size: 12px; }
-/* AIスキル（BOOTHで販売中のClaude Codeスキル）。アプリと同じ小さめカードを中央に1枚（2026-11-14） */
-.skills { padding-top: 0; }
-.skills .grid.two { grid-template-columns: minmax(0, 400px); justify-content: center; }
 /* 聞き流し（Spotify / YouTube）導線。旧 app-tile の tile-media から移設 */
 .apps-media {
   margin: 44px auto 0;
@@ -1162,7 +1159,6 @@ button:focus-visible {
             <li><a href="#top">HOME</a></li>
             <li><a href="#about">ABOUT</a></li>
             <li><a href="#apps">APPS</a></li>
-            <li><a href="#skills">SKILLS</a></li>
             <li><a href="#works">WORKS</a></li>
             <li><a href="#service">SERVICE</a></li>
             <li><a href="#sns">SNS</a></li>
@@ -1385,38 +1381,6 @@ button:focus-visible {
       </div>
     </section>
 
-    <section id="skills" class="products skills">
-      <div class="container">
-        <div class="section-head reveal">
-          <span class="kicker">AI Skills</span>
-          <h2 data-en="AI skills">AIスキル</h2>
-        </div>
-        <p class="works-lead reveal" data-en="We also build skills for Claude Code and sell them on BOOTH.<br class='pc-only'>They are the same tools we use in our own app development.">Claude Code で使えるスキルも自社で作り、<span style="white-space:nowrap">BOOTH</span> で販売しています。<br class="pc-only">アプリ開発で実際に使っている道具を、そのまま形にしたものです。</p>
-        <div class="grid two">
-
-          <a class="product reveal" href="https://y-tech-koubou.booth.pm/items/9146190" target="_blank" rel="noopener" aria-label="AIっぽい日本語チェッカーのBOOTHページを新規タブで開く">
-            <img class="work-thumb" src="assets/skill-jp-ai-copy.jpg?v=1" alt="AIっぽい日本語チェッカーの紹介画像" loading="lazy" width="720" height="720">
-            <div class="top">
-              <span class="mono logo" aria-hidden="true"><img src="assets/skill-jp-ai-copy-mark.png?v=1" alt="" width="46" height="46" loading="lazy"></span>
-              <div class="head">
-                <h3 class="name" data-en="Japanese AI-Copy Checker">AIっぽい<span style="white-space:nowrap">日本語チェッカー</span></h3>
-                <div class="domain">Y-TECH-KOUBOU.BOOTH.PM</div>
-              </div>
-              <span class="status live" data-en="On sale">販売中</span>
-            </div>
-            <p data-en="A Claude Code skill that finds 11 patterns common in AI-written Japanese and shows how to fix each line. It can also scan the on-screen text of an app, folder by folder.">AIに書かせた文に出やすい11種の型を見つけ、行ごとに直し方を返す Claude Code のスキル。アプリの画面の文字もフォルダごと検査できます。</p>
-            <div class="meta">
-              <span>Claude Code</span>
-              <span data-en="Proofreading">文章校正</span>
-              <span data-en="&yen;1,000">1,000円</span>
-            </div>
-            <span class="open" data-en="View on BOOTH &rarr;">BOOTH で見る &rarr;</span>
-          </a>
-
-        </div>
-      </div>
-    </section>
-
     <section id="works" class="works">
       <div class="container">
         <div class="section-head reveal">
@@ -1456,6 +1420,23 @@ button:focus-visible {
             <div class="meta">
               <span data-en="Shop / Booking">店舗・予約</span>
               <span data-en="Blog / CMS">ブログ / CMS</span>
+            </div>
+            <span class="open" data-en="Visit site &rarr;">サイトを見る &rarr;</span>
+          </a>
+
+          <a class="product reveal" href="https://rwandacoffeeinjapan.com/" target="_blank" rel="noopener" aria-label="制作例：ルワンダ コーヒー イン ジャパンのサイトを新規タブで開く">
+            <img class="work-thumb" src="assets/work-rwanda-coffee.jpg" alt="ルワンダ コーヒー イン ジャパン サイトのホーム画面" loading="lazy" width="860" height="538">
+            <div class="top">
+              <div class="head">
+                <h3 class="name"><span style="white-space:nowrap">ルワンダ コーヒー</span> <span style="white-space:nowrap">イン ジャパン</span></h3>
+                <div class="domain">RWANDACOFFEEINJAPAN.COM</div>
+              </div>
+              <span class="status" data-en="Example">制作例</span>
+            </div>
+            <p data-en="Built a directory site for finding where to drink or buy Rwandan coffee in Japan, with a map and a list of shops nationwide.">ルワンダコーヒーが飲める店・買える店を、地図とリストで探せるサイトを制作。全国のお店を日英2言語で掲載しています。</p>
+            <div class="meta">
+              <span data-en="Map / Directory">地図・店舗検索</span>
+              <span data-en="Japanese / English">日本語 / English</span>
             </div>
             <span class="open" data-en="Visit site &rarr;">サイトを見る &rarr;</span>
           </a>
@@ -1590,8 +1571,7 @@ button:focus-visible {
           <a href="https://apps.apple.com/app/id6813001357" target="_blank" rel="noopener" data-en="Architect Exam (App Store)">建築資格工房（App Store）</a>
           <a href="https://apps.apple.com/app/id6817377397" target="_blank" rel="noopener" data-en="English Koubou (App Store)">English工房（App Store）</a>
           <a href="https://apps.apple.com/app/id6827926984" target="_blank" rel="noopener" data-en="Hugtime Grow (App Store)">Hugtime Grow（App Store）</a>
-          <a href="https://apps.apple.com/app/id6828816894" target="_blank" rel="noopener" data-en="Saien Koubou (App Store)">菜園工房（App Store）</a>
-          <a href="https://y-tech-koubou.booth.pm/" target="_blank" rel="noopener" data-en="AI skills (BOOTH)">AIスキル（BOOTH）</a>      </span>
+          <a href="https://apps.apple.com/app/id6828816894" target="_blank" rel="noopener" data-en="Saien Koubou (App Store)">菜園工房（App Store）</a>      </span>
     </div>
   </footer>
 
