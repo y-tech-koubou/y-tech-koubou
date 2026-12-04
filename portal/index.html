@@ -611,6 +611,21 @@ section h2 {
   color: var(--nibiiro);
   line-height: 1.8;
 }
+/* 03 Global: ルワンダの刺繍（市販品は写さず作り直した絵・2026-11-15 本人決定）。上の線を刺繍の帯に、下に人物1人 */
+.about .field.embroidered { border-top: 0; padding-top: 29px; } /* 線1px分を足して 01・02 と見出しの高さを揃える */
+.about .field.embroidered::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 10px;
+  background: url("assets/embroidery/band.png?v=1") repeat-x left center / auto 10px;
+}
+.about .field .embroidery-woman {
+  display: block;
+  width: 76px;
+  height: auto;
+  margin: 18px 0 0 auto;
+}
 
 /* ====== Products / Works ====== */
 .products .grid {
@@ -1226,13 +1241,14 @@ button:focus-visible {
             <h3 data-en="An architectural eye">建築のまなざし</h3>
             <p data-en="An eye for reading drawings and space, built up while studying architecture &mdash; the measure-assemble-finish mindset, brought into product-making.">建築を学ぶ中で培った、図面や空間を読む視点。「測って、組んで、仕上げる」という建築の考え方を、プロダクトづくりに活かします。</p>
           </div>
-          <div class="field reveal">
+          <div class="field reveal embroidered">
             <div class="field-head">
               <span class="idx" aria-hidden="true">03</span>
               <div class="label-en">Global</div>
             </div>
             <h3 data-en="A global perspective">海外の視点</h3>
             <p data-en="Shaped by development work abroad, I build tools that cross languages and borders &mdash; with apps and sites in Japanese and English, plus Vietnamese, Chinese, Korean, French, Swedish, Mongolian and easy Japanese.">海外の開発現場で培った視点で、言語や国境を越えて使えるツールを。日本語・英語のほか、ベトナム語・中国語・韓国語・フランス語・スウェーデン語・モンゴル語、やさしい日本語で使えるアプリやサイトを届けています。</p>
+            <img class="embroidery-woman" src="assets/embroidery/woman.webp?v=1" alt="" aria-hidden="true" width="435" height="443" loading="lazy">
           </div>
         </div>
       </div>
