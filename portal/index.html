@@ -1465,11 +1465,11 @@ button:focus-visible {
 
           <div id="app-kodomo" class="product reveal app-card no-web">
             <div class="product-link">
-              <img class="work-thumb" src="assets/app-kodomo.jpg?v=1" alt="子ども工房のホーム画面" loading="lazy" width="860" height="538">
+              <img class="work-thumb" src="assets/app-kodomo.jpg?v=2" alt="こさくのホーム画面" loading="lazy" width="860" height="538">
               <div class="top">
                 <span class="mono logo" aria-hidden="true"><img src="assets/kodomo-koubou-mark.png?v=1" alt="" width="46" height="46" loading="lazy"></span>
                 <div class="head">
-                  <h3 class="name">子ども工房</h3>
+                  <h3 class="name" data-en="Kosaku">こさく</h3>
                 </div>
                 <span class="status live">Live</span>
               </div>
@@ -1482,8 +1482,8 @@ button:focus-visible {
             </div>
             <div class="store-qr">
               <span class="store-qr-label" data-en="Get the app">ストアで入手</span>
-              <a class="store-item" href="https://play.google.com/store/apps/details?id=com.ytechkoubou.kodomo" target="_blank" rel="noopener" aria-label="子ども工房を Google Play で開く">
-                <img src="assets/qr/kodomo-play.svg" alt="子ども工房の Google Play のQRコード" width="88" height="88" loading="lazy">
+              <a class="store-item" href="https://play.google.com/store/apps/details?id=com.ytechkoubou.kodomo" target="_blank" rel="noopener" aria-label="こさくを Google Play で開く">
+                <img src="assets/qr/kodomo-play.svg" alt="こさくの Google Play のQRコード" width="88" height="88" loading="lazy">
                 <span>Google Play</span>
               </a>
             </div>
@@ -1754,6 +1754,7 @@ button:focus-visible {
       var hero = canvas.parentElement;
       var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      var leaderMark = false, eyebrowRect = null;
       var W = 0, H = 0, branches, leaves, fruits, roots, clusters, soilParts, grassBlades, groundY = 0, trunkSeed = 0, logoCx = 0, logoCy = 0, logoR = 0, logoTop = 0, textClears = [], startTime, raf, visible = true, hoverFruit = null;
       var canCx = 0, canCy = 0, canRx = 0, canRy = 0;  // 樹冠の中心/半径（build で設定・draw でも参照）
       function rnd(a, b) { return a + Math.random() * (b - a); }
@@ -1763,11 +1764,11 @@ button:focus-visible {
       var GROW = 5200, BLOOM = 1700;
       var PRODUCTS = [
         { name: '建築資格工房', url: '#app-kenchiku', icon: 'assets/kenchiku-mark.png', crop: [22, 22, 76, 76] },
-        { name: 'English工房', url: '#app-english', icon: 'assets/english-koubou-mark.svg' },
+        { name: 'English工房', url: '#app-english', icon: 'assets/english-koubou-mark.svg', scale: 1.95 },
         { name: 'Hugtime Grow', url: '#app-hugtime', icon: 'assets/hugtime-grow-mark.png?v=1', fill: true },
         { name: '菜園工房', url: '#app-saien', icon: 'assets/saien-koubou-mark.png?v=1', fill: true },
         { name: 'ICTCertLab', url: '#app-ictcert', icon: 'assets/ictcertlab-mark.png?v=1', fill: true },
-        { name: '子ども工房', url: '#app-kodomo', icon: 'assets/kodomo-koubou-mark.png?v=1', fill: true }
+        { name: 'こさく', url: '#app-kodomo', icon: 'assets/kodomo-koubou-mark.png?v=1', fill: true }
       ];
       var ICONS = {};
       PRODUCTS.forEach(function (p) { if (p.icon) { var im = new Image(); im.onload = function () { if (typeof wake === 'function') { wake(); } }; im.src = p.icon; ICONS[p.icon] = im; } });
@@ -1783,14 +1784,16 @@ button:focus-visible {
           if (depth >= 3) { pa += (-Math.PI / 2 - pa) * 0.05; }   // 外側の枝先は空へ向く
           var sl = len / segs;
           var bx = px + Math.cos(pa) * sl, by = py + Math.sin(pa) * sl;
-          branches.push({ x1: px, y1: py, x2: bx, y2: by, depth: depth, w: pw, t0: t0 + (s / segs) * 0.85, t1: t0 + ((s + 1) / segs) * 0.85 });
+          branches.push({ lead: depth === 0 || (leaderMark && depth === 1), x1: px, y1: py, x2: bx, y2: by, depth: depth, w: pw, t0: t0 + (s / segs) * 0.85, t1: t0 + ((s + 1) / segs) * 0.85 });
           pw *= 0.93; px = bx; py = by;
         }
         if (depth === 0) {
           // 幹の上端: 中央の主導枝＋左右の大枝（同一点Y字の単調さを避け、主幹が樹冠内まで通る）
           // 左右の大枝は角度・長さを共有してシンメトリーに＝樹形のバランスを担保
           var limbA = rnd(0.45, 0.6), limbLen = len * rnd(0.6, 0.68);  // 開きすぎると横長キノコ型になる
+          leaderMark = true;
           grow(px, py, pa, len * 0.82, 1, t0 + 0.85, pw * 0.85);  // 主導枝は傾けず垂直＝重心の偏りを防ぐ
+          leaderMark = false;
           grow(px, py, pa - limbA, limbLen, 1, t0 + 0.85, pw * 0.58);
           grow(px, py, pa + limbA, limbLen, 1, t0 + 0.85, pw * 0.58);
         } else {
@@ -1868,6 +1871,16 @@ button:focus-visible {
         // 木：根元＝地面ライン。地面の下へは伸ばさない（貫かない）。幹は垂直（傾けない）
         var baseW = Math.max(15, Math.min(26, W * 0.02));
         grow(W / 2, groundY, -Math.PI / 2, H * 0.2, 0, 0, baseW);
+        // 縦長の画面(スマホ)では枝の長さが高さ基準のため横に伸びすぎ、樹冠の外に葉の無い枝が出る。
+        // 横方向だけ幹を中心に縮めて、樹冠の幅に枝を収める（2026-12-08）
+        var hsx = Math.max(0.55, Math.min(1, W / (H * 1.2)));
+        if (hsx < 1) {
+          branches.forEach(function (b) { b.x1 = W / 2 + (b.x1 - W / 2) * hsx; b.x2 = W / 2 + (b.x2 - W / 2) * hsx; });
+          leaves.forEach(function (l) { l.x = W / 2 + (l.x - W / 2) * hsx; });
+        }
+        // 「Y・TECH・KOUBOU」の上に枝が重ならないよう、描画時にこの範囲の枝をぼかして消す
+        var ebEl = hero.querySelector('.hero-eyebrow');
+        if (ebEl) { var eq = ebEl.getBoundingClientRect(); eyebrowRect = { x: eq.left - rect.left, y: eq.top - rect.top, w: eq.width, h: eq.height }; } else { eyebrowRect = null; }
         // 芝の草ストローク（地面の表現）
         var gn = Math.floor(W / 7);
         for (var gi = 0; gi < gn; gi++) {
@@ -2022,9 +2035,9 @@ button:focus-visible {
           ctx.closePath(); ctx.fill();
         }
         // ---- 枝（連続テーパー: b.w を引き継いで根元→枝先までなめらかに細る）----
-        for (i = 0; i < branches.length; i++) {
-          var b = branches[i];
-          if (p < b.t0) continue;
+        function drawBranch(b) {
+          if (p < b.t0) return;
+
           var seg = b.t1 > b.t0 ? Math.min(1, (p - b.t0) / (b.t1 - b.t0)) : 1;
           var bex = b.x1 + (b.x2 - b.x1) * seg, bey = b.y1 + (b.y2 - b.y1) * seg;
           ctx.beginPath();
@@ -2053,6 +2066,18 @@ button:focus-visible {
             ctx.strokeStyle = 'rgba(58,36,20,0.28)';
             ctx.stroke();
           }
+                }
+        for (i = 0; i < branches.length; i++) { drawBranch(branches[i]); }
+        // 「Y・TECH・KOUBOU」の背後の枝を生成りでやわらかく消す（2026-12-08・下の「IT×建築×海外」と同じく文字が木の手前に見える）
+        if (eyebrowRect) {
+          var ecx = eyebrowRect.x + eyebrowRect.w / 2, ecy = eyebrowRect.y + eyebrowRect.h / 2;
+          var erx = eyebrowRect.w / 2 + 34, ery = eyebrowRect.h / 2 + 18;
+          ctx.save();
+          ctx.translate(ecx, ecy); ctx.scale(1, ery / erx);
+          var eg = ctx.createRadialGradient(0, 0, erx * 0.55, 0, 0, erx);
+          eg.addColorStop(0, 'rgba(247,245,242,0.97)'); eg.addColorStop(1, 'rgba(247,245,242,0)');
+          ctx.fillStyle = eg; ctx.beginPath(); ctx.arc(0, 0, erx, 0, Math.PI * 2); ctx.fill();
+          ctx.restore();
         }
         // （中央の緑の塊はロゴに被るため廃止。樹冠は左右上部のクラスタで表現）
         // ---- 葉クラスタ（茂み）----
@@ -2135,7 +2160,7 @@ button:focus-visible {
               var cs = LR * 1.7;
               ctx.drawImage(picon, pr.crop[0], pr.crop[1], pr.crop[2], pr.crop[3], fx - cs / 2, fy - cs / 2, cs, cs);
             } else {
-              var ls = LR * 1.55;
+              var ls = LR * (pr.scale || 1.55);
               ctx.drawImage(picon, fx - ls / 2, fy - ls / 2, ls, ls);
             }
             ctx.restore();
