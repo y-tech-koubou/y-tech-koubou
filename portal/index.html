@@ -611,15 +611,7 @@ section h2 {
   color: var(--nibiiro);
   line-height: 1.8;
 }
-/* 03 Global: ルワンダの刺繍（市販品は写さず作り直した絵・2026-11-15 本人決定）。上の線を刺繍の帯に、下に人物1人 */
-.about .field.embroidered { border-top: 0; padding-top: 29px; } /* 線1px分を足して 01・02 と見出しの高さを揃える */
-.about .field.embroidered::before {
-  content: "";
-  position: absolute;
-  top: 0; left: 0; right: 0;
-  height: 10px;
-  background: url("assets/embroidery/band.png?v=1") repeat-x left center / auto 10px;
-}
+/* 03 Global: ルワンダの刺繍の人物（市販品は写さず作り直した絵・2026-11-15）。上の刺繍の帯は 2026-12-08 本人指示で撤去 */
 .about .field .embroidery-woman {
   display: block;
   width: 76px;
@@ -844,6 +836,72 @@ section h2 {
 }
 .product:hover .open { transform: translateX(4px); }
 
+/* ====== アプリのストアQR（Webでなくストアへ。PC=QR／スマホ=ボタン。2026-12-08 本人） ====== */
+.products .product.app-card,
+.works .product.app-card { padding: 0; gap: 0; }
+.product-link {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 22px 22px 16px;
+  color: inherit;
+  flex: 1 1 auto;
+}
+.product-link:hover { text-decoration: none; }
+/* Webで課金できないアプリはWebへ飛ばさない（ストアだけ・2026-12-08 本人） */
+.product.no-web:hover { transform: none; border-color: var(--usuzumi); }
+.product.no-web:active { transform: none; }
+.store-qr {
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+  padding: 14px 22px 20px;
+  border-top: 1px solid var(--usuzumi);
+}
+.store-qr-label {
+  align-self: center;
+  margin-right: auto;
+  font-size: 11.5px;
+  letter-spacing: 0.08em;
+  color: var(--nibiiro);
+}
+.store-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--serif-en);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: var(--kokemidori);
+}
+.store-item img {
+  display: block;
+  width: 88px;
+  height: 88px;
+  border: 1px solid var(--usuzumi);
+  border-radius: 6px;
+  background: #fff;
+}
+.store-item:hover { text-decoration: none; }
+.store-item:hover img { border-color: var(--wakaba); }
+@media (max-width: 760px) {
+  /* スマホで見ている人にQRは不要。ストアへのボタンだけ出す */
+  .store-item img { display: none; }
+  .works .store-qr { display: none; }
+  .store-qr { align-items: center; gap: 10px; flex-wrap: wrap; }
+  .store-item {
+    padding: 8px 14px;
+    border: 1px solid var(--kokemidori);
+    border-radius: 999px;
+    font-size: 12px;
+  }
+}
+@media (max-width: 600px) {
+  .product-link { padding: 16px 18px 12px; gap: 8px; }
+  .store-qr { padding: 12px 18px 16px; }
+}
+
 /* ====== SNS（散らばっていたSNSの入口を1か所に。2026-11-04） ====== */
 .sns { padding: var(--space-section-compact) 0; background: #fff; }
 .sns .sns-group + .sns-group { margin-top: 48px; }
@@ -964,16 +1022,6 @@ footer.site .inner {
   font-size: 12px;
   font-family: var(--serif-en);
   letter-spacing: 0.15em;
-}
-footer.site .foot-links {
-  flex-basis: 100%;
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 18px;
-  margin-top: 14px;
-  padding-top: 14px;
-  border-top: 1px solid rgba(250, 247, 242, 0.1);
 }
 footer.site a {
   color: rgba(250, 247, 242, 0.72);
@@ -1265,119 +1313,181 @@ button:focus-visible {
         <p class="works-lead reveal" data-en="All of these apps are developed in-house and available on Google Play and the web, with App Store versions released in turn.<br class='pc-only'>We also take on app development, from idea to release.">アプリはすべて自社開発で、<span style="white-space:nowrap">Google Play</span>・Web で公開中（<span style="white-space:nowrap">App Store</span> も順次公開）。<br class="pc-only">アプリ制作（企画から公開まで）も承ります。</p>
         <div class="grid two">
 
-          <a class="product reveal" href="https://1architectexam.com" target="_blank" rel="noopener" aria-label="建築資格工房を新規タブで開く">
-            <img class="work-thumb" src="assets/app-kenchiku.jpg?v=3" alt="建築資格工房のホーム画面" loading="lazy" width="860" height="538">
-            <div class="top">
-              <span class="mono logo" aria-hidden="true"><img src="assets/kenchiku-mark.png?v=2" alt="" width="46" height="46" loading="lazy"></span>
-              <div class="head">
-                <h3 class="name">建築資格工房</h3>
-                <div class="domain">1ARCHITECTEXAM.COM</div>
+          <div id="app-kenchiku" class="product reveal app-card">
+            <a class="product-link" href="https://1architectexam.com" target="_blank" rel="noopener" aria-label="建築資格工房を新規タブで開く">
+              <img class="work-thumb" src="assets/app-kenchiku.jpg?v=3" alt="建築資格工房のホーム画面" loading="lazy" width="860" height="538">
+              <div class="top">
+                <span class="mono logo" aria-hidden="true"><img src="assets/kenchiku-mark.png?v=2" alt="" width="46" height="46" loading="lazy"></span>
+                <div class="head">
+                  <h3 class="name">建築資格工房</h3>
+                  <div class="domain">1ARCHITECTEXAM.COM</div>
+                </div>
+                <span class="status live">Live</span>
               </div>
-              <span class="status live">Live</span>
+              <p data-en="True/false drills for 9 architecture, housing and building-services licenses &mdash; from first-class architect to takken and interior coordinator. Switch licenses, and focus-review only your mistakes.">建築・住宅・設備系の9資格を、〇×一問一答で。資格を切り替えて学び、誤答だけを重点復習できます。</p>
+              <div class="meta">
+                <span data-en="Exam prep">資格学習</span>
+                <span data-en="Architecture">建築</span>
+                <span>Android / iOS / Web</span>
+              </div>
+              <span class="open" data-en="Open on the web &rarr;">Web で開く &rarr;</span>
+            </a>
+            <div class="store-qr">
+              <span class="store-qr-label" data-en="Get the app">ストアで入手</span>
+              <a class="store-item" href="https://play.google.com/store/apps/details?id=com.architectquiz.app" target="_blank" rel="noopener" aria-label="建築資格工房を Google Play で開く">
+                <img src="assets/qr/kenchiku-play.svg" alt="建築資格工房の Google Play のQRコード" width="88" height="88" loading="lazy">
+                <span>Google Play</span>
+              </a>
+              <a class="store-item" href="https://apps.apple.com/app/id6813001357" target="_blank" rel="noopener" aria-label="建築資格工房を App Store で開く">
+                <img src="assets/qr/kenchiku-ios.svg" alt="建築資格工房の App Store のQRコード" width="88" height="88" loading="lazy">
+                <span>App Store</span>
+              </a>
             </div>
-            <p data-en="True/false drills for 9 architecture, housing and building-services licenses &mdash; from first-class architect to takken and interior coordinator. Switch licenses, and focus-review only your mistakes.">建築・住宅・設備系の9資格を、〇×一問一答で。資格を切り替えて学び、誤答だけを重点復習できます。</p>
-            <div class="meta">
-              <span data-en="Exam prep">資格学習</span>
-              <span data-en="Architecture">建築</span>
-              <span>Android / iOS / Web</span>
-            </div>
-            <span class="open" data-en="Open &rarr;">開く &rarr;</span>
-          </a>
+          </div>
 
-          <a class="product reveal" href="https://english-koubou.vercel.app" target="_blank" rel="noopener" aria-label="English工房を新規タブで開く">
-            <img class="work-thumb" src="assets/app-english.jpg?v=3" alt="English工房のホーム画面" loading="lazy" width="860" height="538">
-            <div class="top">
-              <span class="mono logo" aria-hidden="true"><img src="assets/english-koubou-mark.svg?v=2" alt="" width="46" height="46" loading="lazy"></span>
-              <div class="head">
-                <h3 class="name">English工房</h3>
-                <div class="domain">ENGLISH-KOUBOU.VERCEL.APP</div>
+          <div id="app-english" class="product reveal app-card">
+            <a class="product-link" href="https://english-koubou.vercel.app" target="_blank" rel="noopener" aria-label="English工房を新規タブで開く">
+              <img class="work-thumb" src="assets/app-english.jpg?v=3" alt="English工房のホーム画面" loading="lazy" width="860" height="538">
+              <div class="top">
+                <span class="mono logo" aria-hidden="true"><img src="assets/english-koubou-mark.svg?v=2" alt="" width="46" height="46" loading="lazy"></span>
+                <div class="head">
+                  <h3 class="name">English工房</h3>
+                  <div class="domain">ENGLISH-KOUBOU.VERCEL.APP</div>
+                </div>
+                <span class="status live">Live</span>
               </div>
-              <span class="status live">Live</span>
+              <p data-en="IELTS, TOEFL and TOEIC in one app &mdash; Reading, Listening, Vocabulary, Writing and Speaking, with AI scoring and real audio.">IELTS・TOEFL・TOEIC をこれひとつで。4技能＋語彙を、AI 採点と実音声で学べます。</p>
+              <div class="meta">
+                <span data-en="Languages">語学</span>
+                <span data-en="English tests">英語試験</span>
+                <span>Android / iOS / Web</span>
+              </div>
+              <span class="open" data-en="Open on the web &rarr;">Web で開く &rarr;</span>
+            </a>
+            <div class="store-qr">
+              <span class="store-qr-label" data-en="Get the app">ストアで入手</span>
+              <a class="store-item" href="https://play.google.com/store/apps/details?id=com.ytechkoubou.englishapp" target="_blank" rel="noopener" aria-label="English工房を Google Play で開く">
+                <img src="assets/qr/english-play.svg" alt="English工房の Google Play のQRコード" width="88" height="88" loading="lazy">
+                <span>Google Play</span>
+              </a>
+              <a class="store-item" href="https://apps.apple.com/app/id6817377397" target="_blank" rel="noopener" aria-label="English工房を App Store で開く">
+                <img src="assets/qr/english-ios.svg" alt="English工房の App Store のQRコード" width="88" height="88" loading="lazy">
+                <span>App Store</span>
+              </a>
             </div>
-            <p data-en="IELTS, TOEFL and TOEIC in one app &mdash; Reading, Listening, Vocabulary, Writing and Speaking, with AI scoring and real audio.">IELTS・TOEFL・TOEIC をこれひとつで。4技能＋語彙を、AI 採点と実音声で学べます。</p>
-            <div class="meta">
-              <span data-en="Languages">語学</span>
-              <span data-en="English tests">英語試験</span>
-              <span>Android / iOS / Web</span>
-            </div>
-            <span class="open" data-en="Open &rarr;">開く &rarr;</span>
-          </a>
+          </div>
 
-          <a class="product reveal" href="https://hug-koubou.vercel.app" target="_blank" rel="noopener" aria-label="Hugtime Grow を新規タブで開く">
-            <img class="work-thumb" src="assets/app-hugtime.jpg?v=1" alt="Hugtime Grow の検索画面" loading="lazy" width="860" height="538">
-            <div class="top">
-              <span class="mono logo" aria-hidden="true"><img src="assets/hugtime-grow-mark.png?v=1" alt="" width="46" height="46" loading="lazy"></span>
-              <div class="head">
-                <h3 class="name">Hugtime Grow</h3>
-                <div class="domain">HUG-KOUBOU.VERCEL.APP</div>
+          <div id="app-hugtime" class="product reveal app-card no-web">
+            <div class="product-link">
+              <img class="work-thumb" src="assets/app-hugtime.jpg?v=1" alt="Hugtime Grow の検索画面" loading="lazy" width="860" height="538">
+              <div class="top">
+                <span class="mono logo" aria-hidden="true"><img src="assets/hugtime-grow-mark.png?v=1" alt="" width="46" height="46" loading="lazy"></span>
+                <div class="head">
+                  <h3 class="name">Hugtime Grow</h3>
+                </div>
+                <span class="status live">Live</span>
               </div>
-              <span class="status live">Live</span>
+              <p data-en="A &ldquo;raising kids together&rdquo; app. A community around the many ways children grow, plus a nationwide search of 56,258 child-development, after-school day-service and consultation facilities. On the App Store, Google Play and the web.">「みんなで子育て」をテーマにした子育てアプリ。育ちの多様性を話せるコミュニティと、児童発達支援・放課後等デイサービス・相談支援 全国56,258件の施設検索。App Store・Google Play・Web で公開中。</p>
+              <div class="meta">
+                <span data-en="Parenting">子育て</span>
+                <span data-en="Community">コミュニティ</span>
+                <span>Android / iOS / Web</span>
+              </div>
             </div>
-            <p data-en="A &ldquo;raising kids together&rdquo; app. A community around the many ways children grow, plus a nationwide search of 56,258 child-development, after-school day-service and consultation facilities. On the App Store, Google Play and the web.">「みんなで子育て」をテーマにした子育てアプリ。育ちの多様性を話せるコミュニティと、児童発達支援・放課後等デイサービス・相談支援 全国56,258件の施設検索。App Store・Google Play・Web で公開中。</p>
-            <div class="meta">
-              <span data-en="Parenting">子育て</span>
-              <span data-en="Community">コミュニティ</span>
-              <span>Android / iOS / Web</span>
+            <div class="store-qr">
+              <span class="store-qr-label" data-en="Get the app">ストアで入手</span>
+              <a class="store-item" href="https://play.google.com/store/apps/details?id=com.ytechkoubou.hugkoubou" target="_blank" rel="noopener" aria-label="Hugtime Growを Google Play で開く">
+                <img src="assets/qr/hugtime-play.svg" alt="Hugtime Growの Google Play のQRコード" width="88" height="88" loading="lazy">
+                <span>Google Play</span>
+              </a>
+              <a class="store-item" href="https://apps.apple.com/app/id6827926984" target="_blank" rel="noopener" aria-label="Hugtime Growを App Store で開く">
+                <img src="assets/qr/hugtime-ios.svg" alt="Hugtime Growの App Store のQRコード" width="88" height="88" loading="lazy">
+                <span>App Store</span>
+              </a>
             </div>
-            <span class="open" data-en="Open &rarr;">開く &rarr;</span>
-          </a>
+          </div>
 
-          <a class="product reveal" href="https://saien-koubou.vercel.app" target="_blank" rel="noopener" aria-label="菜園工房を新規タブで開く">
-            <img class="work-thumb" src="assets/app-saien.jpg?v=1" alt="菜園工房のホーム画面" loading="lazy" width="860" height="538">
-            <div class="top">
-              <span class="mono logo" aria-hidden="true"><img src="assets/saien-koubou-mark.png?v=1" alt="" width="46" height="46" loading="lazy"></span>
-              <div class="head">
-                <h3 class="name">菜園工房</h3>
-                <div class="domain">SAIEN-KOUBOU.VERCEL.APP</div>
+          <div id="app-saien" class="product reveal app-card no-web">
+            <div class="product-link">
+              <img class="work-thumb" src="assets/app-saien.jpg?v=1" alt="菜園工房のホーム画面" loading="lazy" width="860" height="538">
+              <div class="top">
+                <span class="mono logo" aria-hidden="true"><img src="assets/saien-koubou-mark.png?v=1" alt="" width="46" height="46" loading="lazy"></span>
+                <div class="head">
+                  <h3 class="name">菜園工房</h3>
+                </div>
+                <span class="status live">Live</span>
               </div>
-              <span class="status live">Live</span>
+              <p data-en="A home-garden app: draw your plot as a plan, and from the day you plant it shows what to do next. Companion-planting and crop-rotation warnings are free, too.">畑を図で描いて、植えた日から次にやることが分かる家庭菜園アプリ。相性と連作の注意も無料で。</p>
+              <div class="meta">
+                <span data-en="Home garden">家庭菜園</span>
+                <span data-en="Planner">畑づくり</span>
+                <span>Android / iOS / Web</span>
+              </div>
             </div>
-            <p data-en="A home-garden app: draw your plot as a plan, and from the day you plant it shows what to do next. Companion-planting and crop-rotation warnings are free, too.">畑を図で描いて、植えた日から次にやることが分かる家庭菜園アプリ。相性と連作の注意も無料で。</p>
-            <div class="meta">
-              <span data-en="Home garden">家庭菜園</span>
-              <span data-en="Planner">畑づくり</span>
-              <span>Android / iOS / Web</span>
+            <div class="store-qr">
+              <span class="store-qr-label" data-en="Get the app">ストアで入手</span>
+              <a class="store-item" href="https://play.google.com/store/apps/details?id=com.ytechkoubou.kitchengarden" target="_blank" rel="noopener" aria-label="菜園工房を Google Play で開く">
+                <img src="assets/qr/saien-play.svg" alt="菜園工房の Google Play のQRコード" width="88" height="88" loading="lazy">
+                <span>Google Play</span>
+              </a>
+              <a class="store-item" href="https://apps.apple.com/app/id6828816894" target="_blank" rel="noopener" aria-label="菜園工房を App Store で開く">
+                <img src="assets/qr/saien-ios.svg" alt="菜園工房の App Store のQRコード" width="88" height="88" loading="lazy">
+                <span>App Store</span>
+              </a>
             </div>
-            <span class="open" data-en="Open &rarr;">開く &rarr;</span>
-          </a>
+          </div>
 
-          <a class="product reveal" href="https://ictcertlab.vercel.app" target="_blank" rel="noopener" aria-label="ICTCertLab を新規タブで開く">
-            <img class="work-thumb" src="assets/app-ictcert.jpg?v=1" alt="ICTCertLab のホーム画面" loading="lazy" width="860" height="538">
-            <div class="top">
-              <span class="mono logo" aria-hidden="true"><img src="assets/ictcertlab-mark.png?v=1" alt="" width="46" height="46" loading="lazy"></span>
-              <div class="head">
-                <h3 class="name">ICTCertLab</h3>
-                <div class="domain">ICTCERTLAB.VERCEL.APP</div>
+          <div id="app-ictcert" class="product reveal app-card no-web">
+            <div class="product-link">
+              <img class="work-thumb" src="assets/app-ictcert.jpg?v=1" alt="ICTCertLab のホーム画面" loading="lazy" width="860" height="538">
+              <div class="top">
+                <span class="mono logo" aria-hidden="true"><img src="assets/ictcertlab-mark.png?v=1" alt="" width="46" height="46" loading="lazy"></span>
+                <div class="head">
+                  <h3 class="name">ICTCertLab</h3>
+                </div>
+                <span class="status live">Live</span>
               </div>
-              <span class="status live">Live</span>
+              <p data-en="Multiple-choice quizzes for 12 IT certifications &mdash; AWS, Azure, CompTIA, Cisco CCNA, PMP and more &mdash; with 6,700+ original questions, spaced review of your mistakes and full-length mock exams.">AWS・Azure・CompTIA・CCNA・PMP など12資格、6,700問以上の4択クイズ。間違えた問題の出し直しと、本番形式の模試つき。</p>
+              <div class="meta">
+                <span data-en="Exam prep">資格学習</span>
+                <span data-en="IT certifications">IT資格</span>
+                <span>Android / Web</span>
+              </div>
             </div>
-            <p data-en="Multiple-choice quizzes for 12 IT certifications &mdash; AWS, Azure, CompTIA, Cisco CCNA, PMP and more &mdash; with 6,700+ original questions, spaced review of your mistakes and full-length mock exams.">AWS・Azure・CompTIA・CCNA・PMP など12資格、6,700問以上の4択クイズ。間違えた問題の出し直しと、本番形式の模試つき。</p>
-            <div class="meta">
-              <span data-en="Exam prep">資格学習</span>
-              <span data-en="IT certifications">IT資格</span>
-              <span>Android / Web</span>
+            <div class="store-qr">
+              <span class="store-qr-label" data-en="Get the app">ストアで入手</span>
+              <a class="store-item" href="https://play.google.com/store/apps/details?id=com.ytechkoubou.ictcertlab" target="_blank" rel="noopener" aria-label="ICTCertLabを Google Play で開く">
+                <img src="assets/qr/ictcert-play.svg" alt="ICTCertLabの Google Play のQRコード" width="88" height="88" loading="lazy">
+                <span>Google Play</span>
+              </a>
             </div>
-            <span class="open" data-en="Open &rarr;">開く &rarr;</span>
-          </a>
+          </div>
 
-          <a class="product reveal" href="https://kodomo-koubou.vercel.app" target="_blank" rel="noopener" aria-label="子ども工房を新規タブで開く">
-            <img class="work-thumb" src="assets/app-kodomo.jpg?v=1" alt="子ども工房のホーム画面" loading="lazy" width="860" height="538">
-            <div class="top">
-              <span class="mono logo" aria-hidden="true"><img src="assets/kodomo-koubou-mark.png?v=1" alt="" width="46" height="46" loading="lazy"></span>
-              <div class="head">
-                <h3 class="name">子ども工房</h3>
-                <div class="domain">KODOMO-KOUBOU.VERCEL.APP</div>
+          <div id="app-kodomo" class="product reveal app-card no-web">
+            <div class="product-link">
+              <img class="work-thumb" src="assets/app-kodomo.jpg?v=1" alt="子ども工房のホーム画面" loading="lazy" width="860" height="538">
+              <div class="top">
+                <span class="mono logo" aria-hidden="true"><img src="assets/kodomo-koubou-mark.png?v=1" alt="" width="46" height="46" loading="lazy"></span>
+                <div class="head">
+                  <h3 class="name">子ども工房</h3>
+                </div>
+                <span class="status live">Live</span>
               </div>
-              <span class="status live">Live</span>
+              <p data-en="Keep your child&rsquo;s artwork and crafts as photos and voice recordings. Display the real thing at home, or keep it in the gallery and let it go &mdash; and share the gallery with family.">子どもの工作や絵を、写真と声で残すアプリ。実物は飾るか、作品集に残して片づけるかを選ぶだけ。家族とも共有できます。</p>
+              <div class="meta">
+                <span data-en="Parenting">子育て</span>
+                <span data-en="Art gallery">作品集</span>
+                <span>Android / Web</span>
+              </div>
             </div>
-            <p data-en="Keep your child&rsquo;s artwork and crafts as photos and voice recordings. Display the real thing at home, or keep it in the gallery and let it go &mdash; and share the gallery with family.">子どもの工作や絵を、写真と声で残すアプリ。実物は飾るか、作品集に残して片づけるかを選ぶだけ。家族とも共有できます。</p>
-            <div class="meta">
-              <span data-en="Parenting">子育て</span>
-              <span data-en="Art gallery">作品集</span>
-              <span>Android / Web</span>
+            <div class="store-qr">
+              <span class="store-qr-label" data-en="Get the app">ストアで入手</span>
+              <a class="store-item" href="https://play.google.com/store/apps/details?id=com.ytechkoubou.kodomo" target="_blank" rel="noopener" aria-label="子ども工房を Google Play で開く">
+                <img src="assets/qr/kodomo-play.svg" alt="子ども工房の Google Play のQRコード" width="88" height="88" loading="lazy">
+                <span>Google Play</span>
+              </a>
             </div>
-            <span class="open" data-en="Open &rarr;">開く &rarr;</span>
-          </a>
+          </div>
 
         </div>
 
@@ -1405,56 +1515,80 @@ button:focus-visible {
         <p class="works-lead reveal" data-en="We also build websites for companies and shops.<br class='pc-only'>Below are real examples &mdash; we can build a site for your business too.">企業・店舗の Web サイト制作も承っています。<br class="pc-only">下記は実際に手がけた制作例です。同じように、事業のサイトもお作りします。</p>
         <div class="grid two">
 
-          <a class="product reveal" href="https://yoshino-koumuten.com" target="_blank" rel="noopener" aria-label="制作例：吉野工務店のサイトを新規タブで開く">
-            <img class="work-thumb" src="assets/work-yoshino.jpg" alt="吉野工務店サイトのホーム画面" loading="lazy" width="860" height="538">
-            <div class="top">
-              <div class="head">
-                <h3 class="name">吉野工務店</h3>
-                <div class="domain">YOSHINO-KOUMUTEN.COM</div>
+          <div class="product reveal app-card">
+            <a class="product-link" href="https://yoshino-koumuten.com" target="_blank" rel="noopener" aria-label="制作例：吉野工務店のサイトを新規タブで開く">
+              <img class="work-thumb" src="assets/work-yoshino.jpg" alt="吉野工務店サイトのホーム画面" loading="lazy" width="860" height="538">
+              <div class="top">
+                <div class="head">
+                  <h3 class="name">吉野工務店</h3>
+                  <div class="domain">YOSHINO-KOUMUTEN.COM</div>
+                </div>
+                <span class="status" data-en="Example">制作例</span>
               </div>
-              <span class="status" data-en="Example">制作例</span>
+              <p data-en="Built a construction firm&rsquo;s website. Photo-led and bilingual (JP/EN), showcasing projects and the cutting-board planing process.">工務店の Web サイトを制作。施工事例やまな板削りの工程を、写真主役の日英2言語サイトに仕立てました。</p>
+              <div class="meta">
+                <span data-en="Corporate">コーポレート</span>
+                <span data-en="Japanese / English">日本語 / English</span>
+              </div>
+              <span class="open" data-en="Visit site &rarr;">サイトを見る &rarr;</span>
+            </a>
+            <div class="store-qr">
+              <span class="store-qr-label" data-en="Scan to open on your phone">スマホで開く</span>
+              <a class="store-item" href="https://yoshino-koumuten.com" target="_blank" rel="noopener" aria-label="吉野工務店のサイトを開く">
+                <img src="assets/qr/work-yoshino.svg" alt="吉野工務店のサイトのQRコード" width="88" height="88" loading="lazy">
+              </a>
             </div>
-            <p data-en="Built a construction firm&rsquo;s website. Photo-led and bilingual (JP/EN), showcasing projects and the cutting-board planing process.">工務店の Web サイトを制作。施工事例やまな板削りの工程を、写真主役の日英2言語サイトに仕立てました。</p>
-            <div class="meta">
-              <span data-en="Corporate">コーポレート</span>
-              <span data-en="Japanese / English">日本語 / English</span>
-            </div>
-            <span class="open" data-en="Visit site &rarr;">サイトを見る &rarr;</span>
-          </a>
+          </div>
 
-          <a class="product reveal" href="https://hugtime-salon.com" target="_blank" rel="noopener" aria-label="制作例：Hugtime salon のサイトを新規タブで開く">
-            <img class="work-thumb" src="assets/work-hugtime.jpg" alt="Hugtime salon サイトのホーム画面" loading="lazy" width="860" height="538">
-            <div class="top">
-              <div class="head">
-                <h3 class="name">Hugtime salon</h3>
-                <div class="domain">HUGTIME-SALON.COM</div>
+          <div class="product reveal app-card">
+            <a class="product-link" href="https://hugtime-salon.com" target="_blank" rel="noopener" aria-label="制作例：Hugtime salon のサイトを新規タブで開く">
+              <img class="work-thumb" src="assets/work-hugtime.jpg" alt="Hugtime salon サイトのホーム画面" loading="lazy" width="860" height="538">
+              <div class="top">
+                <div class="head">
+                  <h3 class="name">Hugtime salon</h3>
+                  <div class="domain">HUGTIME-SALON.COM</div>
+                </div>
+                <span class="status" data-en="Example">制作例</span>
               </div>
-              <span class="status" data-en="Example">制作例</span>
+              <p data-en="Built a website for a workshop salon &mdash; event schedule, booking flow and a CMS blog, all in one.">ワークショップサロンの Web サイトを制作。開催スケジュール・予約導線・ブログ(CMS)まで一式を構築しました。</p>
+              <div class="meta">
+                <span data-en="Shop / Booking">店舗・予約</span>
+                <span data-en="Blog / CMS">ブログ / CMS</span>
+              </div>
+              <span class="open" data-en="Visit site &rarr;">サイトを見る &rarr;</span>
+            </a>
+            <div class="store-qr">
+              <span class="store-qr-label" data-en="Scan to open on your phone">スマホで開く</span>
+              <a class="store-item" href="https://hugtime-salon.com" target="_blank" rel="noopener" aria-label="Hugtime salonのサイトを開く">
+                <img src="assets/qr/work-hugtime.svg" alt="Hugtime salonのサイトのQRコード" width="88" height="88" loading="lazy">
+              </a>
             </div>
-            <p data-en="Built a website for a workshop salon &mdash; event schedule, booking flow and a CMS blog, all in one.">ワークショップサロンの Web サイトを制作。開催スケジュール・予約導線・ブログ(CMS)まで一式を構築しました。</p>
-            <div class="meta">
-              <span data-en="Shop / Booking">店舗・予約</span>
-              <span data-en="Blog / CMS">ブログ / CMS</span>
-            </div>
-            <span class="open" data-en="Visit site &rarr;">サイトを見る &rarr;</span>
-          </a>
+          </div>
 
-          <a class="product reveal" href="https://rwandacoffeeinjapan.com/" target="_blank" rel="noopener" aria-label="制作例：ルワンダ コーヒー イン ジャパンのサイトを新規タブで開く">
-            <img class="work-thumb" src="assets/work-rwanda-coffee.jpg" alt="ルワンダ コーヒー イン ジャパン サイトのホーム画面" loading="lazy" width="860" height="538">
-            <div class="top">
-              <div class="head">
-                <h3 class="name"><span style="white-space:nowrap">ルワンダ コーヒー</span> <span style="white-space:nowrap">イン ジャパン</span></h3>
-                <div class="domain">RWANDACOFFEEINJAPAN.COM</div>
+          <div class="product reveal app-card">
+            <a class="product-link" href="https://rwandacoffeeinjapan.com/" target="_blank" rel="noopener" aria-label="制作例：ルワンダ コーヒー イン ジャパンのサイトを新規タブで開く">
+              <img class="work-thumb" src="assets/work-rwanda-coffee.jpg" alt="ルワンダ コーヒー イン ジャパン サイトのホーム画面" loading="lazy" width="860" height="538">
+              <div class="top">
+                <div class="head">
+                  <h3 class="name"><span style="white-space:nowrap">ルワンダ コーヒー</span> <span style="white-space:nowrap">イン ジャパン</span></h3>
+                  <div class="domain">RWANDACOFFEEINJAPAN.COM</div>
+                </div>
+                <span class="status" data-en="Example">制作例</span>
               </div>
-              <span class="status" data-en="Example">制作例</span>
+              <p data-en="Built a directory site for finding where to drink or buy Rwandan coffee in Japan, with a map and a list of shops nationwide.">ルワンダコーヒーが飲める店・買える店を、地図とリストで探せるサイトを制作。全国のお店を日英2言語で掲載しています。</p>
+              <div class="meta">
+                <span data-en="Map / Directory">地図・店舗検索</span>
+                <span data-en="Japanese / English">日本語 / English</span>
+              </div>
+              <span class="open" data-en="Visit site &rarr;">サイトを見る &rarr;</span>
+            </a>
+            <div class="store-qr">
+              <span class="store-qr-label" data-en="Scan to open on your phone">スマホで開く</span>
+              <a class="store-item" href="https://rwandacoffeeinjapan.com/" target="_blank" rel="noopener" aria-label="ルワンダ コーヒー イン ジャパンのサイトを開く">
+                <img src="assets/qr/work-rwanda-coffee.svg" alt="ルワンダ コーヒー イン ジャパンのサイトのQRコード" width="88" height="88" loading="lazy">
+              </a>
             </div>
-            <p data-en="Built a directory site for finding where to drink or buy Rwandan coffee in Japan, with a map and a list of shops nationwide.">ルワンダコーヒーが飲める店・買える店を、地図とリストで探せるサイトを制作。全国のお店を日英2言語で掲載しています。</p>
-            <div class="meta">
-              <span data-en="Map / Directory">地図・店舗検索</span>
-              <span data-en="Japanese / English">日本語 / English</span>
-            </div>
-            <span class="open" data-en="Visit site &rarr;">サイトを見る &rarr;</span>
-          </a>
+          </div>
 
         </div>
         <div class="works-cta reveal">
@@ -1576,17 +1710,6 @@ button:focus-visible {
       <span>&copy; 2026 Y-TECH KOUBOU</span>
       <span data-en="IT &times; Architecture &times; Overseas">IT &times; 建築 &times; 海外</span>
       <span>Y-TECH-KOUBOU.COM</span>
-      <span class="foot-links">
-        <a href="https://play.google.com/store/apps/details?id=com.architectquiz.app" target="_blank" rel="noopener" data-en="Architect Exam (Google Play)">建築資格工房（Google Play）</a>
-        <a href="https://play.google.com/store/apps/details?id=com.ytechkoubou.englishapp" target="_blank" rel="noopener" data-en="English Koubou (Google Play)">English工房（Google Play）</a>
-        <a href="https://play.google.com/store/apps/details?id=com.ytechkoubou.hugkoubou" target="_blank" rel="noopener" data-en="Hugtime Grow (Google Play)">Hugtime Grow（Google Play）</a>
-          <a href="https://play.google.com/store/apps/details?id=com.ytechkoubou.kitchengarden" target="_blank" rel="noopener" data-en="Saien Koubou (Google Play)">菜園工房（Google Play）</a>
-          <a href="https://play.google.com/store/apps/details?id=com.ytechkoubou.ictcertlab" target="_blank" rel="noopener" data-en="ICTCertLab (Google Play)">ICTCertLab（Google Play）</a>
-          <a href="https://play.google.com/store/apps/details?id=com.ytechkoubou.kodomo" target="_blank" rel="noopener" data-en="Kodomo Koubou (Google Play)">子ども工房（Google Play）</a>
-          <a href="https://apps.apple.com/app/id6813001357" target="_blank" rel="noopener" data-en="Architect Exam (App Store)">建築資格工房（App Store）</a>
-          <a href="https://apps.apple.com/app/id6817377397" target="_blank" rel="noopener" data-en="English Koubou (App Store)">English工房（App Store）</a>
-          <a href="https://apps.apple.com/app/id6827926984" target="_blank" rel="noopener" data-en="Hugtime Grow (App Store)">Hugtime Grow（App Store）</a>
-          <a href="https://apps.apple.com/app/id6828816894" target="_blank" rel="noopener" data-en="Saien Koubou (App Store)">菜園工房（App Store）</a>      </span>
     </div>
   </footer>
 
@@ -1639,12 +1762,12 @@ button:focus-visible {
       var frozen = false, rest = false, SETTLE = 9200;
       var GROW = 5200, BLOOM = 1700;
       var PRODUCTS = [
-        { name: '建築資格工房', url: 'https://1architectexam.com', icon: 'assets/kenchiku-mark.png' },
-        { name: 'English工房', url: 'https://english-koubou.vercel.app', icon: 'assets/english-koubou-mark.svg' },
-        { name: 'Hugtime Grow', url: 'https://hug-koubou.vercel.app', icon: 'assets/hugtime-grow-mark.png?v=1' },
-        { name: '菜園工房', url: 'https://saien-koubou.vercel.app', icon: 'assets/saien-koubou-mark.png?v=1' },
-        { name: 'ICTCertLab', url: 'https://ictcertlab.vercel.app', icon: 'assets/ictcertlab-mark.png?v=1' },
-        { name: '子ども工房', url: 'https://kodomo-koubou.vercel.app', icon: 'assets/kodomo-koubou-mark.png?v=1' }
+        { name: '建築資格工房', url: '#app-kenchiku', icon: 'assets/kenchiku-mark.png', crop: [22, 22, 76, 76] },
+        { name: 'English工房', url: '#app-english', icon: 'assets/english-koubou-mark.svg' },
+        { name: 'Hugtime Grow', url: '#app-hugtime', icon: 'assets/hugtime-grow-mark.png?v=1', fill: true },
+        { name: '菜園工房', url: '#app-saien', icon: 'assets/saien-koubou-mark.png?v=1', fill: true },
+        { name: 'ICTCertLab', url: '#app-ictcert', icon: 'assets/ictcertlab-mark.png?v=1', fill: true },
+        { name: '子ども工房', url: '#app-kodomo', icon: 'assets/kodomo-koubou-mark.png?v=1', fill: true }
       ];
       var ICONS = {};
       PRODUCTS.forEach(function (p) { if (p.icon) { var im = new Image(); im.onload = function () { if (typeof wake === 'function') { wake(); } }; im.src = p.icon; ICONS[p.icon] = im; } });
@@ -1819,25 +1942,19 @@ button:focus-visible {
         // 公開アプリ＝ロゴの花。位置はランダムな葉に頼らず、樹冠（楕円）の「固定アンカー」に置く。
         // 中央はエンブレムが占めるので左右に2つずつ＋頂部に1つ（エンブレム画像より上）の5点配置。
         // → どの画面幅でも必ず等間隔で離れて並び（重なりを構造的に排除）、かつ葉の茂みの上に乗る。
+        // 2026-12-08: アプリ6本ぶん。上の段に3つ・下の段に3つ、左から右へ（並び順＝下のカードの順）。
+        // 弧1本に6つ並べるとスマホ幅で実どうしが重なるため2段にする。頂部はヘッダーに食い込まない高さに抑える。
         var anchors = [
-          { ax: -0.86, ay: -0.02 },   // 左・外（やや高い）
-          { ax: -0.54, ay:  0.50 },   // 左・内（幹から外へ開く・窮屈解消）
-          { ax:  0.00, ay: -0.60 },   // 頂部・中央（エンブレムの上）
-          { ax:  0.54, ay:  0.50 },   // 右・内（幹から外へ開く・窮屈解消）
-          { ax:  0.86, ay: -0.02 }    // 右・外（やや高い）
+          { ax: -0.58, ay: -0.30 }, { ax: 0.00, ay: -0.46 }, { ax: 0.58, ay: -0.30 },
+          { ax: -0.62, ay:  0.30 }, { ax: 0.00, ay:  0.18 }, { ax: 0.62, ay:  0.30 }
         ];
         var nProd = Math.min(PRODUCTS.length, anchors.length);
         for (var ai = 0; ai < nProd; ai++) {
           var fxA = canCx + anchors[ai].ax * canRx;
           var fyA = canCy + anchors[ai].ay * canRy;
-          // 頂部・中央のロゴはエンブレムと重なりやすい。エンブレム上端より確実に上へ追い出す。
-          if (anchors[ai].ax === 0) {
-            fxA = logoCx;
-            fyA = Math.min(fyA, logoTop - 40);   // エンブレム上端の40px上（ブロッサム半径＋余白を確保）
-          }
           // ロゴの背後に必ず葉の茂みを敷く（空白に浮かせない保険）
           // 頂部・中央は樹冠上端の薄い所に咲くので、背後の茂みを厚く＝白ディスクに緑の下地を与え薄さを解消
-          var isTopAnchor = anchors[ai].ax === 0;
+          var isTopAnchor = anchors[ai].ay < -0.3;
           var bdots = [], brx = W * (isTopAnchor ? 0.075 : 0.05), bry = brx * 0.85;
           var bn = isTopAnchor ? 30 : 18;
           for (var bd = 0; bd < bn; bd++) {
@@ -2006,10 +2123,21 @@ button:focus-visible {
             ctx.beginPath(); ctx.arc(fx, fy, LR, 0, Math.PI * 2);
             ctx.fillStyle = 'rgba(255,255,255,' + (0.97 * bp) + ')'; ctx.fill();
             ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(45,90,45,' + (0.16 * bp) + ')'; ctx.stroke();
-            var ls = LR * 1.55;
+            // アイコンの見た目の大きさをそろえる（2026-12-08）: 色地のあるアイコンは丸に切り抜いて丸いっぱいに、
+            // 白地に小さく描かれたアイコン（建築資格工房）は中身の周りだけを切り出して拡大する
             ctx.save();
             ctx.globalAlpha = bp;
-            ctx.drawImage(picon, fx - ls / 2, fy - ls / 2, ls, ls);
+            ctx.beginPath(); ctx.arc(fx, fy, Math.max(0.1, LR - 0.5), 0, Math.PI * 2); ctx.clip();
+            var pr = f.product;
+            if (pr.fill) {
+              ctx.drawImage(picon, fx - LR, fy - LR, LR * 2, LR * 2);
+            } else if (pr.crop) {
+              var cs = LR * 1.7;
+              ctx.drawImage(picon, pr.crop[0], pr.crop[1], pr.crop[2], pr.crop[3], fx - cs / 2, fy - cs / 2, cs, cs);
+            } else {
+              var ls = LR * 1.55;
+              ctx.drawImage(picon, fx - ls / 2, fy - ls / 2, ls, ls);
+            }
             ctx.restore();
             continue;
           }
@@ -2120,7 +2248,12 @@ button:focus-visible {
           canvas.style.cursor = '';
         });
         canvas.addEventListener('click', function () {
-          if (hoverFruit && hoverFruit.product) window.open(hoverFruit.product.url, '_blank', 'noopener');
+          if (hoverFruit && hoverFruit.product) {
+            var u = hoverFruit.product.url;
+            var target = u.charAt(0) === '#' ? document.querySelector(u) : null;
+            if (target) { target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' }); }
+            else { window.open(u, '_blank', 'noopener'); }
+          }
         });
       }
     })();
