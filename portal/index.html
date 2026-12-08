@@ -1315,7 +1315,7 @@ button:focus-visible {
 
           <div id="app-kenchiku" class="product reveal app-card">
             <a class="product-link" href="https://1architectexam.com" target="_blank" rel="noopener" aria-label="建築資格工房を新規タブで開く">
-              <img class="work-thumb" src="assets/app-kenchiku.jpg?v=3" alt="建築資格工房のホーム画面" loading="lazy" width="860" height="538">
+              <img class="work-thumb" src="assets/app-kenchiku.jpg?v=play3" alt="建築資格工房のストア画像" loading="lazy" width="860" height="538">
               <div class="top">
                 <span class="mono logo" aria-hidden="true"><img src="assets/kenchiku-mark.png?v=2" alt="" width="46" height="46" loading="lazy"></span>
                 <div class="head">
@@ -1347,9 +1347,9 @@ button:focus-visible {
 
           <div id="app-english" class="product reveal app-card">
             <a class="product-link" href="https://english-koubou.vercel.app" target="_blank" rel="noopener" aria-label="English工房を新規タブで開く">
-              <img class="work-thumb" src="assets/app-english.jpg?v=3" alt="English工房のホーム画面" loading="lazy" width="860" height="538">
+              <img class="work-thumb" src="assets/app-english.jpg?v=play3" alt="English工房のストア画像" loading="lazy" width="860" height="538">
               <div class="top">
-                <span class="mono logo" aria-hidden="true"><img src="assets/english-koubou-mark.svg?v=2" alt="" width="46" height="46" loading="lazy"></span>
+                <span class="mono logo" aria-hidden="true"><img src="assets/english-koubou-icon-play.png?v=1" alt="" width="46" height="46" loading="lazy"></span>
                 <div class="head">
                   <h3 class="name">English工房</h3>
                   <div class="domain">ENGLISH-KOUBOU.VERCEL.APP</div>
@@ -1381,7 +1381,7 @@ button:focus-visible {
             <div class="product-link">
               <img class="work-thumb" src="assets/app-hugtime.jpg?v=1" alt="Hugtime Grow の検索画面" loading="lazy" width="860" height="538">
               <div class="top">
-                <span class="mono logo" aria-hidden="true"><img src="assets/hugtime-grow-mark.png?v=1" alt="" width="46" height="46" loading="lazy"></span>
+                <span class="mono logo" aria-hidden="true"><img src="assets/hugtime-grow-icon-play.png?v=1" alt="" width="46" height="46" loading="lazy"></span>
                 <div class="head">
                   <h3 class="name">Hugtime Grow</h3>
                 </div>
@@ -1409,7 +1409,7 @@ button:focus-visible {
 
           <div id="app-saien" class="product reveal app-card no-web">
             <div class="product-link">
-              <img class="work-thumb" src="assets/app-saien.jpg?v=1" alt="菜園工房のホーム画面" loading="lazy" width="860" height="538">
+              <img class="work-thumb" src="assets/app-saien.jpg?v=play3" alt="菜園工房のストア画像" loading="lazy" width="860" height="538">
               <div class="top">
                 <span class="mono logo" aria-hidden="true"><img src="assets/saien-koubou-mark.png?v=1" alt="" width="46" height="46" loading="lazy"></span>
                 <div class="head">
@@ -1439,7 +1439,7 @@ button:focus-visible {
 
           <div id="app-ictcert" class="product reveal app-card no-web">
             <div class="product-link">
-              <img class="work-thumb" src="assets/app-ictcert.jpg?v=1" alt="ICTCertLab のホーム画面" loading="lazy" width="860" height="538">
+              <img class="work-thumb" src="assets/app-ictcert.jpg?v=play3" alt="ICTCertLab のストア画像" loading="lazy" width="860" height="538">
               <div class="top">
                 <span class="mono logo" aria-hidden="true"><img src="assets/ictcertlab-mark.png?v=1" alt="" width="46" height="46" loading="lazy"></span>
                 <div class="head">
@@ -1465,7 +1465,7 @@ button:focus-visible {
 
           <div id="app-kodomo" class="product reveal app-card no-web">
             <div class="product-link">
-              <img class="work-thumb" src="assets/app-kodomo.jpg?v=2" alt="こさくのホーム画面" loading="lazy" width="860" height="538">
+              <img class="work-thumb" src="assets/app-kodomo.jpg?v=play3" alt="こさくのホーム画面" loading="lazy" width="860" height="538">
               <div class="top">
                 <span class="mono logo" aria-hidden="true"><img src="assets/kodomo-koubou-mark.png?v=1" alt="" width="46" height="46" loading="lazy"></span>
                 <div class="head">
@@ -1764,8 +1764,8 @@ button:focus-visible {
       var GROW = 5200, BLOOM = 1700;
       var PRODUCTS = [
         { name: '建築資格工房', url: '#app-kenchiku', icon: 'assets/kenchiku-mark.png', crop: [22, 22, 76, 76] },
-        { name: 'English工房', url: '#app-english', icon: 'assets/english-koubou-mark.svg', scale: 1.95 },
-        { name: 'Hugtime Grow', url: '#app-hugtime', icon: 'assets/hugtime-grow-mark.png?v=1', fill: true },
+        { name: 'English工房', url: '#app-english', icon: 'assets/english-koubou-tree-play.png?v=1', fill: true },
+        { name: 'Hugtime Grow', url: '#app-hugtime', icon: 'assets/hugtime-grow-tree-play.png?v=1', fill: true },
         { name: '菜園工房', url: '#app-saien', icon: 'assets/saien-koubou-mark.png?v=1', fill: true },
         { name: 'ICTCertLab', url: '#app-ictcert', icon: 'assets/ictcertlab-mark.png?v=1', fill: true },
         { name: 'こさく', url: '#app-kodomo', icon: 'assets/kodomo-koubou-mark.png?v=1', fill: true }
@@ -1880,7 +1880,13 @@ button:focus-visible {
         }
         // 「Y・TECH・KOUBOU」の上に枝が重ならないよう、描画時にこの範囲の枝をぼかして消す
         var ebEl = hero.querySelector('.hero-eyebrow');
-        if (ebEl) { var eq = ebEl.getBoundingClientRect(); eyebrowRect = { x: eq.left - rect.left, y: eq.top - rect.top, w: eq.width, h: eq.height }; } else { eyebrowRect = null; }
+        // リビール(translateY)途中でも位置がずれないよう、transform の影響を受けない offset で測る
+        if (ebEl) {
+          var ox = 0, oy = 0, on = ebEl;
+          while (on && on !== hero) { ox += on.offsetLeft; oy += on.offsetTop; on = on.offsetParent; }
+          if (on === hero) { eyebrowRect = { x: ox, y: oy, w: ebEl.offsetWidth, h: ebEl.offsetHeight }; }
+          else { var eq = ebEl.getBoundingClientRect(); eyebrowRect = { x: eq.left - rect.left, y: eq.top - rect.top, w: eq.width, h: eq.height }; }
+        } else { eyebrowRect = null; }
         // 芝の草ストローク（地面の表現）
         var gn = Math.floor(W / 7);
         for (var gi = 0; gi < gn; gi++) {
@@ -2071,10 +2077,10 @@ button:focus-visible {
         // 「Y・TECH・KOUBOU」の背後の枝を生成りでやわらかく消す（2026-12-08・下の「IT×建築×海外」と同じく文字が木の手前に見える）
         if (eyebrowRect) {
           var ecx = eyebrowRect.x + eyebrowRect.w / 2, ecy = eyebrowRect.y + eyebrowRect.h / 2;
-          var erx = eyebrowRect.w / 2 + 34, ery = eyebrowRect.h / 2 + 18;
+          var erx = eyebrowRect.w / 2 + 18, ery = eyebrowRect.h / 2 + 9;
           ctx.save();
           ctx.translate(ecx, ecy); ctx.scale(1, ery / erx);
-          var eg = ctx.createRadialGradient(0, 0, erx * 0.55, 0, 0, erx);
+          var eg = ctx.createRadialGradient(0, 0, erx * 0.8, 0, 0, erx);
           eg.addColorStop(0, 'rgba(247,245,242,0.97)'); eg.addColorStop(1, 'rgba(247,245,242,0)');
           ctx.fillStyle = eg; ctx.beginPath(); ctx.arc(0, 0, erx, 0, Math.PI * 2); ctx.fill();
           ctx.restore();
