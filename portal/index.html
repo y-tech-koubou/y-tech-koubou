@@ -638,6 +638,69 @@ section h2 {
   text-align: left;
   margin-top: 60px;
 }
+/* サイト制作の例=横スライド（2026-12-14 本人「スライド形式に横に動くように」）
+   ライブラリなし: 自動で1枚ずつ送り、矢印・点・指で払うでも送れる（2026-12-14 本人「自動でスライドする感じ」） */
+.works-slider { margin: 0; }  /* 見出し・リード文と左端を揃える（コンテナ全幅） */
+.works-viewport {
+  overflow: hidden;
+  overflow: clip;            /* 横に勝手にスクロールされない（位置は transform だけで決める） */
+  padding: 6px 2px 8px;      /* ホバーの浮き・枠線が切れない余白 */
+  margin: -6px -2px 0;
+}
+.works-track {
+  --per: 2;                  /* 一度に見せる枚数（端の切れたカードは出さない） */
+  --gap: 24px;
+  display: flex;
+  gap: var(--gap);
+  /* なめらかに: ゆっくり動き出してゆっくり止まる（2026-12-14 本人「もうちょっとなめらかな動きに」） */
+  transition: transform 1.2s cubic-bezier(0.65, 0, 0.35, 1);
+  will-change: transform;
+  touch-action: pan-y;
+}
+.works-track.no-anim { transition: none; }
+/* 端が切れたカードは出さない: PC=ちょうど2枚・スマホ=ちょうど1枚（2026-12-14 本人「きれてる画面は作りたくない」） */
+.works-track > .product { flex: 0 0 calc((100% - (var(--per) - 1) * var(--gap)) / var(--per)); min-width: 0; }
+/* アプリ: PC=3枚・タブレット=2枚・スマホ=1枚（2026-12-14 本人「アプリも同様に」） */
+.products .works-track { --per: 3; --gap: 20px; }
+@media (max-width: 880px) { .products .works-track { --per: 2; --gap: 16px; } }
+@media (max-width: 600px) { .products .works-track { --per: 1; } }
+/* 横送りでカードが細くなるのでドメインはアプリのカードと同じ小ささに（RWANDACOFFEEINJAPAN.COM が途中で折れない） */
+.works-track .product .domain { font-size: 10.5px; letter-spacing: 0.06em; }
+.works-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 24px;
+}
+.works-dots { display: flex; gap: 8px; }
+.works-dot {
+  width: 8px; height: 8px;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background: var(--usuzumi);
+  cursor: pointer;
+  transition: width var(--dur) var(--ease-out), background var(--dur) var(--ease-soft);
+}
+.works-dot[aria-selected="true"] { width: 24px; background: var(--kokemidori); }
+.works-arrows { display: flex; gap: 10px; }
+.works-arrow {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 44px; height: 44px;
+  border-radius: 999px;
+  border: 1px solid var(--kokemidori);
+  background: #fff;
+  color: var(--kokemidori);
+  cursor: pointer;
+  transition: background var(--dur) var(--ease-soft), color var(--dur) var(--ease-soft), opacity var(--dur) var(--ease-soft);
+}
+.works-arrow:hover:not(:disabled) { background: var(--kokemidori); color: #fff; }
+@media (max-width: 760px) {
+  .works .works-track { --per: 1; --gap: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .works-track { transition: none; }
+}
 
 /* ====== Service ====== */
 .service { padding: var(--space-section-compact) 0; }
@@ -1158,8 +1221,6 @@ button:focus-visible {
 @media (max-width: 600px) {
   .products .grid.two { grid-template-columns: 1fr; gap: 12px; }
   .products .product { padding: 16px 18px; gap: 8px; }
-  .products .product .work-thumb { display: none; }
-  .products .product .open { display: none; }
 }
 
 @media (max-width: 420px) {
@@ -1319,9 +1380,11 @@ button:focus-visible {
           <h2 data-en="Apps we build">アプリ</h2>
         </div>
         <p class="works-lead reveal" data-en="All of these apps are developed in-house and available on Google Play and the web, with App Store versions released in turn.<br class='pc-only'>We also take on app development, from idea to release.">アプリはすべて自社開発で、<span style="white-space:nowrap">Google Play</span>・Web で公開中（<span style="white-space:nowrap">App Store</span> も順次公開）。<br class="pc-only">アプリ制作（企画から公開まで）も承ります。</p>
-        <div class="grid two">
+        <div class="works-slider reveal" aria-roledescription="carousel" aria-label="アプリ">
+        <div class="works-viewport">
+        <div class="works-track">
 
-          <div id="app-kenchiku" class="product reveal app-card">
+          <div id="app-kenchiku" aria-roledescription="slide" class="product app-card">
             <a class="product-link" href="https://1architectexam.com" target="_blank" rel="noopener" aria-label="建築資格工房を新規タブで開く">
               <img class="work-thumb" src="assets/app-kenchiku.jpg?v=play3" alt="建築資格工房のストア画像" loading="lazy" width="860" height="538">
               <div class="top">
@@ -1353,7 +1416,7 @@ button:focus-visible {
             </div>
           </div>
 
-          <div id="app-english" class="product reveal app-card">
+          <div id="app-english" aria-roledescription="slide" class="product app-card">
             <a class="product-link" href="https://english-koubou.vercel.app" target="_blank" rel="noopener" aria-label="English工房を新規タブで開く">
               <img class="work-thumb" src="assets/app-english.jpg?v=play3" alt="English工房のストア画像" loading="lazy" width="860" height="538">
               <div class="top">
@@ -1385,7 +1448,7 @@ button:focus-visible {
             </div>
           </div>
 
-          <div id="app-hugtime" class="product reveal app-card no-web">
+          <div id="app-hugtime" aria-roledescription="slide" class="product app-card no-web">
             <div class="product-link">
               <img class="work-thumb" src="assets/app-hugtime.jpg?v=1" alt="Hugtime Grow の検索画面" loading="lazy" width="860" height="538">
               <div class="top">
@@ -1415,7 +1478,7 @@ button:focus-visible {
             </div>
           </div>
 
-          <div id="app-saien" class="product reveal app-card no-web">
+          <div id="app-saien" aria-roledescription="slide" class="product app-card no-web">
             <div class="product-link">
               <img class="work-thumb" src="assets/app-saien.jpg?v=play3" alt="菜園工房のストア画像" loading="lazy" width="860" height="538">
               <div class="top">
@@ -1445,7 +1508,7 @@ button:focus-visible {
             </div>
           </div>
 
-          <div id="app-ictcert" class="product reveal app-card no-web">
+          <div id="app-ictcert" aria-roledescription="slide" class="product app-card no-web">
             <div class="product-link">
               <img class="work-thumb" src="assets/app-ictcert.jpg?v=play3" alt="ICTCertLab のストア画像" loading="lazy" width="860" height="538">
               <div class="top">
@@ -1471,7 +1534,7 @@ button:focus-visible {
             </div>
           </div>
 
-          <div id="app-kodomo" class="product reveal app-card no-web">
+          <div id="app-kodomo" aria-roledescription="slide" class="product app-card no-web">
             <div class="product-link">
               <img class="work-thumb" src="assets/app-kodomo.jpg?v=play3" alt="こさくのホーム画面" loading="lazy" width="860" height="538">
               <div class="top">
@@ -1498,6 +1561,15 @@ button:focus-visible {
           </div>
 
         </div>
+        </div>
+        <div class="works-nav">
+          <div class="works-dots" role="tablist" aria-label="スライドの位置"></div>
+          <div class="works-arrows">
+            <button type="button" class="works-arrow prev" aria-label="前のアプリ"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <button type="button" class="works-arrow next" aria-label="次のアプリ"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          </div>
+        </div>
+        </div>
 
         <div class="apps-media reveal">
           <span class="apps-media-label" data-en="Read the questions on the web: Architect Exam Prep">建築資格工房の問題は Web でも読めます</span>
@@ -1521,9 +1593,11 @@ button:focus-visible {
           <h2 data-en="Web production examples">サイト制作の例</h2>
         </div>
         <p class="works-lead reveal" data-en="We also build websites for companies and shops.<br class='pc-only'>Below are real examples &mdash; we can build a site for your business too.">企業・店舗の Web サイト制作も承っています。<br class="pc-only">下記は実際に手がけた制作例です。同じように、事業のサイトもお作りします。</p>
-        <div class="grid two">
+        <div class="works-slider reveal" aria-roledescription="carousel" aria-label="サイト制作の例">
+        <div class="works-viewport">
+        <div class="works-track">
 
-          <div class="product reveal app-card">
+          <div class="product app-card" aria-roledescription="slide">
             <a class="product-link" href="https://yoshino-koumuten.com" target="_blank" rel="noopener" aria-label="制作例：吉野工務店のサイトを新規タブで開く">
               <img class="work-thumb" src="assets/work-yoshino.jpg" alt="吉野工務店サイトのホーム画面" loading="lazy" width="860" height="538">
               <div class="top">
@@ -1548,7 +1622,7 @@ button:focus-visible {
             </div>
           </div>
 
-          <div class="product reveal app-card">
+          <div class="product app-card" aria-roledescription="slide">
             <a class="product-link" href="https://hugtime-salon.com" target="_blank" rel="noopener" aria-label="制作例：Hugtime salon のサイトを新規タブで開く">
               <img class="work-thumb" src="assets/work-hugtime.jpg" alt="Hugtime salon サイトのホーム画面" loading="lazy" width="860" height="538">
               <div class="top">
@@ -1573,7 +1647,7 @@ button:focus-visible {
             </div>
           </div>
 
-          <div class="product reveal app-card">
+          <div class="product app-card" aria-roledescription="slide">
             <a class="product-link" href="https://rwandacoffeeinjapan.com/" target="_blank" rel="noopener" aria-label="制作例：ルワンダ コーヒー イン ジャパンのサイトを新規タブで開く">
               <img class="work-thumb" src="assets/work-rwanda-coffee.jpg" alt="ルワンダ コーヒー イン ジャパン サイトのホーム画面" loading="lazy" width="860" height="538">
               <div class="top">
@@ -1598,6 +1672,15 @@ button:focus-visible {
             </div>
           </div>
 
+        </div>
+        </div>
+        <div class="works-nav">
+          <div class="works-dots" role="tablist" aria-label="スライドの位置"></div>
+          <div class="works-arrows">
+            <button type="button" class="works-arrow prev" aria-label="前の制作例"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <button type="button" class="works-arrow next" aria-label="次の制作例"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          </div>
+        </div>
         </div>
         <div class="works-cta reveal">
           <a class="btn ghost" href="#contact" data-en="Discuss a website">サイト制作を相談する</a>
@@ -2333,7 +2416,12 @@ button:focus-visible {
           if (hoverFruit && hoverFruit.product) {
             var u = hoverFruit.product.url;
             var target = u.charAt(0) === '#' ? document.querySelector(u) : null;
-            if (target) { target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' }); }
+            if (target) {
+              // スライドの中のカードなら、そのカードまで送ってからスライドごと画面の中央へ
+              var sl = target.closest('.works-slider');
+              if (sl) target.dispatchEvent(new CustomEvent('slider:show', { bubbles: true }));
+              (sl || target).scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+            }
             else { window.open(u, '_blank', 'noopener'); }
           }
         });
@@ -2365,6 +2453,112 @@ button:focus-visible {
         if (e.target.tagName === 'A') close();
       });
     })();
+
+    // アプリ・サイト制作の例: 自動で横に送るスライド（端の切れたカードは出さない・最後の次は最初へ切れ目なく戻る）
+    document.querySelectorAll('.works-slider').forEach(function (slider) {
+      var track = slider.querySelector('.works-track');
+      var originals = Array.prototype.slice.call(track.children);
+      var n = originals.length;
+      if (n < 2) return;
+      var CLONES = Math.min(n, 3); // 一度に並ぶ最大枚数ぶん複製して、末尾から先頭へ継ぎ目なく回す
+      for (var c = 0; c < CLONES; c++) {
+        var cl = originals[c].cloneNode(true);
+        cl.removeAttribute('id');
+        cl.setAttribute('aria-hidden', 'true');
+        cl.setAttribute('inert', '');
+        cl.querySelectorAll('[id]').forEach(function (el) { el.removeAttribute('id'); });
+        cl.querySelectorAll('a').forEach(function (a) { a.setAttribute('tabindex', '-1'); });
+        track.appendChild(cl);
+      }
+      var dotsBox = slider.querySelector('.works-dots');
+      var dots = originals.map(function (_, k) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'works-dot';
+        b.setAttribute('role', 'tab');
+        b.setAttribute('aria-label', (k + 1) + ' / ' + n);
+        b.addEventListener('click', function () { go(k); restart(); });
+        dotsBox.appendChild(b);
+        return b;
+      });
+      var i = 0;
+      function step() { var s = track.children; return s[1].offsetLeft - s[0].offsetLeft; }
+      function place(animate) {
+        track.classList.toggle('no-anim', !animate);
+        track.style.transform = 'translate3d(' + (-i * step()) + 'px,0,0)';
+        dots.forEach(function (d, k) { d.setAttribute('aria-selected', k === i % n ? 'true' : 'false'); });
+      }
+      function go(k) { i = k; place(true); }
+      function next() { if (i >= n) { i -= n; place(false); void track.offsetWidth; } go(i + 1); }
+      function prev() {
+        if (i <= 0) { i += n; place(false); void track.offsetWidth; }
+        go(i - 1);
+      }
+      track.addEventListener('transitionend', function (e) {
+        if (e.target !== track) return;
+        if (i >= n) { i -= n; place(false); }
+      });
+      slider.querySelector('.works-arrow.next').addEventListener('click', function () { next(); restart(); });
+      slider.querySelector('.works-arrow.prev').addEventListener('click', function () { prev(); restart(); });
+
+      // 自動送り: 4.5秒ごと。カーソルを載せている間・操作中・タブが裏のとき・画面の外にあるときは止める。動きを減らす設定なら自動で送らない
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var timer = null, hoverHold = false, focusHold = false, visible = true;
+      function start() { if (reduce || timer) return; timer = setInterval(function () { if (!hoverHold && !focusHold && visible && !document.hidden) next(); }, 4500); }
+      function stop() { clearInterval(timer); timer = null; }
+      function restart() { stop(); start(); }
+      // マウスを載せている間だけ止める（指で触っただけでは止めたままにしない）
+      slider.addEventListener('pointerenter', function (e) { if (e.pointerType !== 'touch') hoverHold = true; });
+      slider.addEventListener('pointerleave', function (e) { if (e.pointerType !== 'touch') hoverHold = false; });
+      // キーボードで中に入っている間は止め、入ったカードを見える位置まで送る
+      var viewport = slider.querySelector('.works-viewport');
+      slider.addEventListener('focusin', function (e) {
+        focusHold = true;
+        var card = e.target.closest && e.target.closest('.works-track > .product');
+        var k = card ? originals.indexOf(card) : -1;
+        if (k >= 0) { i = k; place(true); }
+        viewport.scrollLeft = 0;
+      });
+      slider.addEventListener('focusout', function (e) { if (!slider.contains(e.relatedTarget)) focusHold = false; });
+      viewport.addEventListener('scroll', function () { viewport.scrollLeft = 0; });
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (en) { visible = en[0].isIntersecting; }).observe(slider);
+      }
+
+      // 指で左右に払っても送れる
+      var x0 = null, y0 = null, moved = false;
+      track.addEventListener('pointerdown', function (e) { x0 = e.clientX; y0 = e.clientY; moved = false; });
+      track.addEventListener('pointerup', function (e) {
+        if (x0 === null) return;
+        var dx = e.clientX - x0, dy = e.clientY - y0; x0 = null;
+        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { moved = true; (dx < 0 ? next : prev)(); restart(); }
+      });
+      track.addEventListener('click', function (e) { if (moved) { e.preventDefault(); moved = false; } }, true);
+
+      // ページ内リンク（ヒーローの木のアイコン → #app-xxx）で来たら、そのカードまで送る
+      function showHash(hash) {
+        if (!hash || hash.length < 2) return;
+        var id;
+        try { id = decodeURIComponent(hash.slice(1)); } catch (err) { return; }
+        var target = document.getElementById(id);
+        if (!target || !track.contains(target)) return;
+        var k = originals.indexOf(target);
+        if (k >= 0) { i = k; place(false); restart(); }
+      }
+      document.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('a[href^="#"]');
+        if (a) showHash(a.getAttribute('href'));
+      });
+      track.addEventListener('slider:show', function (e) {
+        var k = originals.indexOf(e.target);
+        if (k >= 0) { i = k; place(false); restart(); }
+      });
+      window.addEventListener('hashchange', function () { showHash(location.hash); });
+      window.addEventListener('resize', function () { place(false); });
+      place(false);
+      showHash(location.hash);
+      start();
+    });
 
     // スクロールリビール（prefers-reduced-motion 尊重）
     (function () {
