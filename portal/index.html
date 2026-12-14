@@ -302,7 +302,7 @@ header.site nav a.active::after { transform: scaleX(1); }
 .btn:active { transform: scale(0.96); } /* Apple流: 押下=縮小のマイクロインタラクション */
 .btn.primary { background: var(--kokemidori); color: var(--kinari); }
 .btn.primary:hover { background: #244a24; }
-.btn.ghost { border: 1px solid var(--kokemidori); color: var(--kokemidori); }
+.btn.ghost { border: 1px solid var(--kokemidori); color: var(--kokemidori); background: var(--kinari); } /* スマホでボタンが縦に並ぶと幹の真上に来るため、地色を敷いて文字に幹が透けないようにする（2026-12-14） */
 .btn.ghost:hover { background: var(--kokemidori); color: var(--kinari); }
 
 .hero-actions {
@@ -897,6 +897,9 @@ section h2 {
     font-size: 12px;
   }
 }
+/* 2026-12-14 本人「幹の長さとのバランスが悪い・プロダクトを見る/制作を相談するは省いてもいい」:
+   スマホではヒーローのボタン2つを出さず（☰メニューの APPS / CONTACT から行ける）、文字を地面のすぐ上へ下ろす。
+   空いた上側を樹冠に使い、幹を短くする（木の寸法は hero の canvas 側で文字の位置から逆算）。 */
 @media (max-width: 600px) {
   .product-link { padding: 16px 18px 12px; gap: 8px; }
   .store-qr { padding: 12px 18px 16px; }
@@ -1132,6 +1135,12 @@ button:focus-visible {
   .hero-emblem { margin-bottom: 104px; }
   .hero-eyebrow { margin-top: 6px; margin-bottom: 24px; }
   footer.site .inner { flex-direction: column; gap: 8px; text-align: center; }
+}
+/* （上の 2026-12-14 のコメントの続き）上の .hero{min-height:90vh} より後ろに置いて上書きする */
+@media (max-width: 600px) {
+  .hero-actions { display: none; }
+  /* 画面の高さいっぱいだと幹が縦に引き伸ばされるので、高さを横幅から決める（390幅で約620px） */
+  .hero { min-height: calc(135vw + 90px); justify-content: flex-end; padding-bottom: 88px; }
 }
 
 /* 背が低いウィンドウでは装飾の隅ラベル/スクロール表示を隠し、CTA と重ならないようにする */
@@ -1754,7 +1763,7 @@ button:focus-visible {
       var hero = canvas.parentElement;
       var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-      var leaderMark = false, eyebrowRect = null;
+      var leaderMark = false, eyebrowRect = null, crownLen = 0;
       var W = 0, H = 0, branches, leaves, fruits, roots, clusters, soilParts, grassBlades, groundY = 0, trunkSeed = 0, logoCx = 0, logoCy = 0, logoR = 0, logoTop = 0, textClears = [], startTime, raf, visible = true, hoverFruit = null;
       var canCx = 0, canCy = 0, canRx = 0, canRy = 0;  // 樹冠の中心/半径（build で設定・draw でも参照）
       function rnd(a, b) { return a + Math.random() * (b - a); }
@@ -1792,7 +1801,10 @@ button:focus-visible {
           // 左右の大枝は角度・長さを共有してシンメトリーに＝樹形のバランスを担保
           var limbA = rnd(0.45, 0.6), limbLen = len * rnd(0.6, 0.68);  // 開きすぎると横長キノコ型になる
           leaderMark = true;
-          grow(px, py, pa, len * 0.82, 1, t0 + 0.85, pw * 0.85);  // 主導枝は傾けず垂直＝重心の偏りを防ぐ
+          // 樹冠の大きさは crownLen で決める（幹の長さと切り離す＝スマホで樹冠を横幅に合わせても幹は地面から届く）
+          var cl = crownLen || len;
+          limbLen = cl * (limbLen / len);
+          grow(px, py, pa, cl * 0.82, 1, t0 + 0.85, pw * 0.85);  // 主導枝は傾けず垂直＝重心の偏りを防ぐ
           leaderMark = false;
           grow(px, py, pa - limbA, limbLen, 1, t0 + 0.85, pw * 0.58);
           grow(px, py, pa + limbA, limbLen, 1, t0 + 0.85, pw * 0.58);
@@ -1870,10 +1882,37 @@ button:focus-visible {
         groundY = H * 0.92;           // 地面（芝の地平線）。根は描かない
         // 木：根元＝地面ライン。地面の下へは伸ばさない（貫かない）。幹は垂直（傾けない）
         var baseW = Math.max(15, Math.min(26, W * 0.02));
-        grow(W / 2, groundY, -Math.PI / 2, H * 0.2, 0, 0, baseW);
-        // 縦長の画面(スマホ)では枝の長さが高さ基準のため横に伸びすぎ、樹冠の外に葉の無い枝が出る。
-        // 横方向だけ幹を中心に縮めて、樹冠の幅に枝を収める（2026-12-08）
-        var hsx = Math.max(0.55, Math.min(1, W / (H * 1.2)));
+        // 2026-12-14 本人「スマホで木が変に縦長」: 以前は枝の長さを高さ基準のまま伸ばし、横だけ0.55倍に潰していた
+        // ＝樹冠が細長く歪む。縦長の画面では樹冠の大きさを横幅基準(crownLen)にして形を保ち、
+        // 樹冠が小さくなったぶん幹を少し伸ばして、樹冠が文字の上に来る位置関係を保つ。PC(横長)は従来どおり H*0.2。
+        crownLen = Math.min(H * 0.2, W * 0.27);
+        var trunkLen = H * 0.2 + (H * 0.2 - crownLen) * 1.2;
+        // 2026-12-14 本人「縦長でまだバランスが悪い」: 縦長の画面では幹が長く上が空く。
+        // 地面をボタンのすぐ下まで上げて幹を短くし、樹冠はヘッダーの下の空きまで大きくする（樹冠:幹 ≒ 6:4）。
+        // 樹冠の高さ ≒ crownLen×2.6（主導枝＋枝先の葉。390×844で実測）を使って幹の長さを逆算する。
+        if (H > W) {
+          var actEl = hero.querySelector('.hero-actions');
+          if (!actEl || actEl.offsetHeight === 0) { actEl = hero.querySelector('.hero-tag'); }  // スマホはボタンを出さない＝文字の最下段で測る
+          if (actEl) {
+            // リビール(translateY)途中でも動かない offset で測る（getBoundingClientRect だと下にずれて地面が上がらない）
+            var aoy = 0, aon = actEl;
+            while (aon && aon !== hero) { aoy += aon.offsetTop; aon = aon.offsetParent; }
+            var actBottom = (aon === hero) ? aoy + actEl.offsetHeight : actEl.getBoundingClientRect().bottom - rect.top;
+            groundY = Math.min(H * 0.92, actBottom + 40);
+          }
+          var topY = 92;                                   // ヘッダーの下
+          crownLen = Math.min(H * 0.2, W * 0.38);
+          var span = groundY - topY;
+          // 幹（地面〜樹冠の下端）は全体の3割まで。それより長くなるなら樹冠側を伸ばす（上限は横幅）
+          if (span - crownLen * 2.6 < span * 0.3) { crownLen = (span * 0.7) / 2.6; }
+          trunkLen = span - crownLen * 2.6;
+        }
+        grow(W / 2, groundY, -Math.PI / 2, trunkLen, 0, 0, baseW);
+        crownLen = 0;
+        // それでも枝先が画面の横からはみ出すときだけ、幹を中心に横を縮めて収める（はみ出し防止の保険）
+        var maxDx = 0;
+        branches.forEach(function (b) { maxDx = Math.max(maxDx, Math.abs(b.x2 - W / 2)); });
+        var hsx = maxDx > W * 0.47 ? Math.max(0.8, (W * 0.47) / maxDx) : 1;
         if (hsx < 1) {
           branches.forEach(function (b) { b.x1 = W / 2 + (b.x1 - W / 2) * hsx; b.x2 = W / 2 + (b.x2 - W / 2) * hsx; });
           leaves.forEach(function (l) { l.x = W / 2 + (l.x - W / 2) * hsx; });
@@ -1909,37 +1948,42 @@ button:focus-visible {
           canCx = (x5 + x95) / 2; canCy = (y5 + y95) / 2;
           canCx = canCx * 0.5 + (W / 2) * 0.5;  // 樹冠中心を画面中央へ半分寄せ＝枝のランダム分布による左右偏りを是正（fruits/節クラスタも追従）
           // 上下限クランプ＝シードによる縦横比のブレを抑え、樹形の均整を安定させる
-          canRx = Math.min(W * 0.26, Math.max(W * 0.16, (x95 - x5) / 2 * 1.08));
+          // 縦長の画面は樹冠を横幅いっぱい近くまで育てるので、葉の楕円の上限も広げる（狭いままだと外側に葉の無い枝が出る・2026-12-14）
+          canRx = Math.min(W * (H > W ? 0.42 : 0.26), Math.max(W * 0.16, (x95 - x5) / 2 * 1.08));
           canRy = Math.min(H * 0.34, Math.max(H * 0.18, (y95 - y5) / 2 * 1.12));
         } else { canCx = W / 2; canCy = H * 0.31; canRx = W * 0.25; canRy = H * 0.29; }
         // 葉の色帯：上＝陽光で黄緑明るめ / 中 / 下＝深緑で陰影。樹冠内の縦位置で選ぶとボリュームが出る
         var leafTop = ['rgba(150,178,96,', 'rgba(125,157,91,', 'rgba(96,140,72,'];   // 明（陽の当たる上面）
         var leafMid = ['rgba(74,122,68,', 'rgba(60,108,58,', 'rgba(96,140,72,'];     // 中
         var leafLow = ['rgba(45,90,45,', 'rgba(36,74,38,', 'rgba(30,62,34,'];        // 暗（影になる下面）
-        var ctips = leaves.filter(function (l) { return l.y < canCy + canRy * 1.22; });  // 下側の枝先も房に含める（深追いすると裾が文字まで垂れる）
+        // 縦長の画面は文字が地面の近くまで下がっているので、樹冠の裾を深くして下側の大枝まで葉で覆う（2026-12-14）
+        var skirt = H > W ? 1.6 : 1;
+        var ctips = leaves.filter(function (l) { return l.y < canCy + canRy * 1.22 * skirt; });  // 下側の枝先も房に含める（深追いすると裾が文字まで垂れる）
         // 樹冠の内側（枝の節）にも房を追加：枝先だけだと外周に偏り、中央・エンブレム下がドーナツ状に空く
         var innerJ = [];
         for (var bj = 0; bj < branches.length; bj++) {
           var bb = branches[bj];
-          if (bb.depth < 3) continue;
-          var jx = (bb.x2 - canCx) / canRx, jy = (bb.y2 - canCy) / (canRy * (bb.y2 > canCy ? 1.2 : 1));
+          if (bb.depth < (H > W ? 2 : 3)) continue;  // 縦長は下側の大枝の節にも葉を付ける
+          var jx = (bb.x2 - canCx) / canRx, jy = (bb.y2 - canCy) / (canRy * (bb.y2 > canCy ? 1.2 * skirt : 1));
           if (jx * jx + jy * jy < 1.05) { innerJ.push({ x: bb.x2, y: bb.y2, t: bb.t1 }); }
         }
         for (var ji = innerJ.length - 1; ji > 0; ji--) { var jj = Math.floor(Math.random() * (ji + 1)); var jw = innerJ[ji]; innerJ[ji] = innerJ[jj]; innerJ[jj] = jw; }
-        ctips = ctips.concat(innerJ.slice(0, 100));
+        ctips = ctips.concat(innerJ.slice(0, H > W ? 180 : 100));
         // 再帰は左の枝から辿る＝枝先リストが左偏り。上限で打ち切る前にシャッフルし左右均等に茂らせる
         for (var si = ctips.length - 1; si > 0; si--) { var sj = Math.floor(Math.random() * (si + 1)); var sw2 = ctips[si]; ctips[si] = ctips[sj]; ctips[sj] = sw2; }
         for (var ci = 0; ci < ctips.length; ci++) {
-          if (clusters.length > (W < 640 ? 170 : 300)) break;
+          if (clusters.length > (H > W ? 340 : W < 640 ? 170 : 300)) break;
           var lc = ctips[ci];
-          var crx = rnd(W * 0.028, W * 0.085), cry = crx * rnd(0.72, 1.12);  // 房は枝先に寄せる（散布半径を抑え葉と枝のズレを防ぐ）
+          // 房の大きさは画面幅でなく樹冠の幅(canRx)基準（PCは canRx≈0.26W なので従来と同じ）。
+          // 画面幅基準だとスマホで樹冠を横幅いっぱいに広げたとき房が小さすぎて葉がまばらになる（2026-12-14 本人「葉の量がすくない」）
+          var crx = H > W ? rnd(canRx * 0.11, canRx * 0.33) : rnd(W * 0.028, W * 0.085), cry = crx * rnd(0.72, 1.12);  // 房は枝先に寄せる（散布半径を抑え葉と枝のズレを防ぐ）
           var dots = [], dn = 20 + Math.floor(Math.random() * 20);
           for (var di = 0; di < dn; di++) {
             var tt = Math.sqrt(Math.random()), aa = rnd(0, Math.PI * 2);
             var ddx = Math.cos(aa) * crx * tt, ddy = Math.sin(aa) * cry * tt;
             var px = lc.x + ddx, py = lc.y + ddy;
             // 楕円カリング: 下半分は半径をやや伸ばして裾を作る（伸ばしすぎはキノコ型）
-            var nxv = (px - canCx) / canRx, nyv = (py - canCy) / (canRy * (py > canCy ? 1.28 : 1));
+            var nxv = (px - canCx) / canRx, nyv = (py - canCy) / (canRy * (py > canCy ? 1.28 * skirt : 1));
             if (nxv * nxv + nyv * nyv > rnd(0.92, 1.32)) continue;
             // 葉はロゴに被ってOK（ロゴはcanvasより前面なので隠れない）。文字領域だけ避ける
             var inText = false;
