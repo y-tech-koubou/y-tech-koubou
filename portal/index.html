@@ -1327,7 +1327,7 @@ button:focus-visible {
             <li><a href="#top">HOME</a></li>
             <li><a href="#about">ABOUT</a></li>
             <li><a href="#apps">APPS</a></li>
-            <li><a href="#works">WEBS</a></li>
+            <li><a href="#webs">WEBS</a></li>
             <li><a href="#sns">SNS</a></li>
             <li><a href="#contact">CONTACT</a></li>
           </ul>
@@ -1625,7 +1625,8 @@ button:focus-visible {
       </div>
     </section>
 
-    <section id="works" class="works">
+    <section id="webs" class="works">
+      <span id="works" aria-hidden="true"></span><!-- 旧アドレス #works で来た人も同じ場所に着くように残す -->
       <div class="container">
         <div class="section-head reveal">
           <span class="kicker">Web Production</span>
@@ -1707,6 +1708,56 @@ button:focus-visible {
               <span class="store-qr-label" data-en="Scan to open on your phone" data-fr="Scannez pour ouvrir sur votre t&eacute;l&eacute;phone">スマホで開く</span>
               <a class="store-item" href="https://rwandacoffeeinjapan.com/" target="_blank" rel="noopener" aria-label="ルワンダ コーヒー イン ジャパンのサイトを開く">
                 <img src="assets/qr/work-rwanda-coffee.svg" alt="ルワンダ コーヒー イン ジャパンのサイトのQRコード" width="88" height="88" loading="lazy">
+              </a>
+            </div>
+          </div>
+
+          <div class="product app-card" aria-roledescription="slide">
+            <a class="product-link" href="https://sites.google.com/view/namib" target="_blank" rel="noopener" aria-label="制作例：なみぶのサイトを新規タブで開く">
+              <img class="work-thumb" src="assets/work-namib.jpg" alt="なみぶ サイトのホーム画面" loading="lazy" width="860" height="538">
+              <div class="top">
+                <div class="head">
+                  <h3 class="name" data-en="Namib" data-fr="Namib">なみぶ</h3>
+                  <div class="domain">SITES.GOOGLE.COM/VIEW/NAMIB</div>
+                </div>
+                <span class="status" data-en="Example" data-fr="R&eacute;alisation">制作例</span>
+              </div>
+              <p data-en="Built a travel guide to the towns of Namibia, with places to stay, places to eat, and bus and taxi stops on a map for each town." data-fr="Un guide de voyage sur les villes de Namibie : h&eacute;bergements, restaurants, arr&ecirc;ts de bus et de taxi, sur une carte pour chaque ville.">ナミビアの町と旅を案内するサイトを制作。各地の宿、食事どころ、バスやタクシーの乗り場を、町ごとの地図にまとめています。</p>
+              <div class="meta">
+                <span data-en="Map / Travel guide" data-fr="Carte / Guide de voyage">地図・旅の案内</span>
+                <span data-en="Japanese / English" data-fr="Japonais / Anglais">日本語 / English</span>
+              </div>
+              <span class="open" data-en="Visit site &rarr;" data-fr="Voir le site &rarr;">サイトを見る &rarr;</span>
+            </a>
+            <div class="store-qr">
+              <span class="store-qr-label" data-en="Scan to open on your phone" data-fr="Scannez pour ouvrir sur votre t&eacute;l&eacute;phone">スマホで開く</span>
+              <a class="store-item" href="https://sites.google.com/view/namib" target="_blank" rel="noopener" aria-label="なみぶのサイトを開く">
+                <img src="assets/qr/work-namib.svg" alt="なみぶのサイトのQRコード" width="88" height="88" loading="lazy">
+              </a>
+            </div>
+          </div>
+
+          <div class="product app-card" aria-roledescription="slide">
+            <a class="product-link" href="https://sites.google.com/view/ruwan-rwanda" target="_blank" rel="noopener" aria-label="制作例：るわんのサイトを新規タブで開く">
+              <img class="work-thumb" src="assets/work-rwanda.jpg" alt="るわん サイトのホーム画面" loading="lazy" width="860" height="538">
+              <div class="top">
+                <div class="head">
+                  <h3 class="name" data-en="Ruwan" data-fr="Ruwan">るわん</h3>
+                  <div class="domain">SITES.GOOGLE.COM/VIEW/RUWAN-RWANDA</div>
+                </div>
+                <span class="status" data-en="Example" data-fr="R&eacute;alisation">制作例</span>
+              </div>
+              <p data-en="Built a travel guide to the towns of Rwanda, covering sights, prices and how to get there for each destination, with photos taken on site." data-fr="Un guide de voyage sur les villes du Rwanda : sites &agrave; voir, tarifs et acc&egrave;s pour chaque destination, avec des photos prises sur place.">ルワンダの町と旅を案内するサイトを制作。行き先ごとに、見どころ、料金、行き方を現地の写真と一緒にまとめています。</p>
+              <div class="meta">
+                <span data-en="Map / Travel guide" data-fr="Carte / Guide de voyage">地図・旅の案内</span>
+                <span data-en="Japanese / English" data-fr="Japonais / Anglais">日本語 / English</span>
+              </div>
+              <span class="open" data-en="Visit site &rarr;" data-fr="Voir le site &rarr;">サイトを見る &rarr;</span>
+            </a>
+            <div class="store-qr">
+              <span class="store-qr-label" data-en="Scan to open on your phone" data-fr="Scannez pour ouvrir sur votre t&eacute;l&eacute;phone">スマホで開く</span>
+              <a class="store-item" href="https://sites.google.com/view/ruwan-rwanda" target="_blank" rel="noopener" aria-label="るわんのサイトを開く">
+                <img src="assets/qr/work-rwanda.svg" alt="るわんのサイトのQRコード" width="88" height="88" loading="lazy">
               </a>
             </div>
           </div>
@@ -2739,9 +2790,12 @@ button:focus-visible {
       window.addEventListener('resize', onScroll, { passive: true });
     })();
 
+    // 旧アドレス #works で開かれたら、アドレス欄も #webs にそろえる
+    if (location.hash === '#works') history.replaceState(null, '', '#webs');
+
     // ナビ スクロール連動アクティブ表示
     (function () {
-      var ids = ['about','apps','works','contact'];
+      var ids = ['about','apps','webs','contact'];
       var map = {};
       ids.forEach(function (id) {
         var a = document.querySelector('header.site nav a[href="#' + id + '"]');
