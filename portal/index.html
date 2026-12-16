@@ -478,7 +478,7 @@ section { padding: var(--space-section) 0; scroll-margin-top: 80px; }
   max-width: 880px;
   margin: 0 auto;
 }
-/* アプリが6本に増えたので小さめのカードを3列で並べる（2026-11-12）。サイト制作の例は2列のまま */
+/* アプリが増えたので小さめのカードを3列で並べる（2026-11-12）。サイト制作の例は2列のまま */
 .products .grid.two {
   grid-template-columns: repeat(3, 1fr);
   gap: 20px;
@@ -949,6 +949,11 @@ section h2 {
 }
 .store-item:hover { text-decoration: none; }
 .store-item:hover img { border-color: var(--wakaba); }
+/* 3列のまま幅が狭い画面: 「ストアで入手」が2行に割れないようQRを少し小さく */
+@media (min-width: 761px) and (max-width: 1180px) {
+  .store-qr { gap: 10px; }
+  .store-item img { width: 76px; height: 76px; }
+}
 @media (max-width: 760px) {
   /* スマホで見ている人にQRは不要。ストアへのボタンだけ出す */
   .store-item img { display: none; }
@@ -1253,7 +1258,7 @@ button:focus-visible {
   .product .domain { letter-spacing: 0.06em; }
 }
 
-/* スマホ: アプリは画面写真を外し、1列の短いカードにする（6本が縦に長くならないように） */
+/* スマホ: アプリは画面写真を外し、1列の短いカードにする（縦に長くならないように） */
 @media (max-width: 600px) {
   .products .grid.two { grid-template-columns: 1fr; gap: 12px; }
   .products .product { padding: 16px 18px; gap: 8px; }
@@ -1575,7 +1580,7 @@ button:focus-visible {
 
           <div id="app-kodomo" aria-roledescription="slide" class="product app-card no-web">
             <div class="product-link">
-              <img class="work-thumb" src="assets/app-kodomo.jpg?v=play3" alt="こさくのホーム画面" loading="lazy" width="860" height="538">
+              <img class="work-thumb" src="assets/app-kodomo.jpg?v=play4" alt="こさくのストア画像" loading="lazy" width="860" height="538">
               <div class="top">
                 <span class="mono logo" aria-hidden="true"><img src="assets/kodomo-koubou-mark.png?v=1" alt="" width="46" height="46" loading="lazy"></span>
                 <div class="head">
@@ -1587,13 +1592,73 @@ button:focus-visible {
               <div class="meta">
                 <span data-en="Parenting" data-fr="Parentalit&eacute;">子育て</span>
                 <span data-en="Art gallery" data-fr="Galerie d&rsquo;art">作品集</span>
-                <span>Android / Web</span>
+                <span>Android / iOS / Web</span>
               </div>
             </div>
             <div class="store-qr">
               <span class="store-qr-label" data-en="Get the app" data-fr="T&eacute;l&eacute;charger l&rsquo;application">ストアで入手</span>
               <a class="store-item" href="https://play.google.com/store/apps/details?id=com.ytechkoubou.kodomo" target="_blank" rel="noopener" aria-label="こさくを Google Play で開く">
                 <img src="assets/qr/kodomo-play.svg" alt="こさくの Google Play のQRコード" width="88" height="88" loading="lazy">
+                <span>Google Play</span>
+              </a>
+              <a class="store-item" href="https://apps.apple.com/app/id6833934533" target="_blank" rel="noopener" aria-label="こさくを App Store で開く">
+                <img src="assets/qr/kodomo-ios.svg" alt="こさくの App Store のQRコード" width="88" height="88" loading="lazy">
+                <span>App Store</span>
+              </a>
+            </div>
+          </div>
+
+          <div id="app-koji" aria-roledescription="slide" class="product app-card no-web">
+            <div class="product-link">
+              <img class="work-thumb" src="assets/app-koji.jpg?v=play1" alt="こうじ工房のストア画像" loading="lazy" width="860" height="538">
+              <div class="top">
+                <span class="mono logo" aria-hidden="true"><img src="assets/koji-koubou-mark.png?v=1" alt="" width="46" height="46" loading="lazy"></span>
+                <div class="head">
+                  <h3 class="name" data-en="Koji Koubou" data-fr="Koji Koubou">こうじ工房</h3>
+                </div>
+                <span class="status live">Live</span>
+              </div>
+              <p data-en="A log for homemade koji seasonings such as shio-koji and soy-sauce koji. From the time you start a batch, it tells you when to check it and how long it keeps." data-fr="Un carnet pour vos assaisonnements au koji faits maison, comme le shio-koji ou le shoyu-koji. &Agrave; partir de l&rsquo;heure de pr&eacute;paration, il indique quand v&eacute;rifier et combien de temps conserver.">塩麹や醤油麹などの仕込みを記録するアプリ。仕込んだ日時から、できたか見る時刻と保存期限が分かります。</p>
+              <div class="meta">
+                <span data-en="Fermentation" data-fr="Fermentation">発酵</span>
+                <span data-en="Batch log" data-fr="Carnet de pr&eacute;paration">仕込みの記録</span>
+                <span>Android / iOS</span>
+              </div>
+            </div>
+            <div class="store-qr">
+              <span class="store-qr-label" data-en="Get the app" data-fr="T&eacute;l&eacute;charger l&rsquo;application">ストアで入手</span>
+              <a class="store-item" href="https://play.google.com/store/apps/details?id=com.ytechkoubou.kojikoubou" target="_blank" rel="noopener" aria-label="こうじ工房を Google Play で開く">
+                <img src="assets/qr/koji-play.svg" alt="こうじ工房の Google Play のQRコード" width="88" height="88" loading="lazy">
+                <span>Google Play</span>
+              </a>
+              <a class="store-item" href="https://apps.apple.com/app/id6836680645" target="_blank" rel="noopener" aria-label="こうじ工房を App Store で開く">
+                <img src="assets/qr/koji-ios.svg" alt="こうじ工房の App Store のQRコード" width="88" height="88" loading="lazy">
+                <span>App Store</span>
+              </a>
+            </div>
+          </div>
+
+          <div id="app-moledge" aria-roledescription="slide" class="product app-card no-web">
+            <div class="product-link">
+              <img class="work-thumb" src="assets/app-moledge.jpg?v=play1" alt="Moledgeのストア画像" loading="lazy" width="860" height="538">
+              <div class="top">
+                <span class="mono logo" aria-hidden="true"><img src="assets/moledge-mark.png?v=1" alt="" width="46" height="46" loading="lazy"></span>
+                <div class="head">
+                  <h3 class="name">Moledge</h3>
+                </div>
+                <span class="status live">Live</span>
+              </div>
+              <p data-en="Reads your mobile money transaction SMS and totals your income and spending by month. Your messages never leave your phone." data-fr="Lit vos SMS de transactions mobile money et calcule vos revenus et d&eacute;penses mois par mois. Vos messages ne quittent jamais votre t&eacute;l&eacute;phone.">モバイルマネーの取引 SMS を読んで、月ごとの収入と支出を出す家計簿アプリ。SMS はスマホの外に出しません。</p>
+              <div class="meta">
+                <span data-en="Budget" data-fr="Budget">家計簿</span>
+                <span data-en="Mobile money" data-fr="Mobile money">モバイルマネー</span>
+                <span>Android</span>
+              </div>
+            </div>
+            <div class="store-qr">
+              <span class="store-qr-label" data-en="Get the app" data-fr="T&eacute;l&eacute;charger l&rsquo;application">ストアで入手</span>
+              <a class="store-item" href="https://play.google.com/store/apps/details?id=com.ytechkoubou.mobiledger" target="_blank" rel="noopener" aria-label="Moledgeを Google Play で開く">
+                <img src="assets/qr/moledge-play.svg" alt="Moledgeの Google Play のQRコード" width="88" height="88" loading="lazy">
                 <span>Google Play</span>
               </a>
             </div>
@@ -1927,7 +1992,9 @@ button:focus-visible {
         { name: 'Hugtime Grow', url: '#app-hugtime', icon: 'assets/hugtime-grow-tree-play.png?v=1', fill: true },
         { name: '菜園工房', url: '#app-saien', icon: 'assets/saien-koubou-mark.png?v=1', fill: true },
         { name: 'ICTCertLab', url: '#app-ictcert', icon: 'assets/ictcertlab-mark.png?v=1', fill: true },
-        { name: 'こさく', url: '#app-kodomo', icon: 'assets/kodomo-koubou-mark.png?v=1', fill: true }
+        { name: 'こさく', url: '#app-kodomo', icon: 'assets/kodomo-koubou-mark.png?v=1', fill: true },
+        { name: 'こうじ工房', url: '#app-koji', icon: 'assets/koji-koubou-tree-play.png?v=1', fill: true },
+        { name: 'Moledge', url: '#app-moledge', icon: 'assets/moledge-tree-play.png?v=1', fill: true }
       ];
       var ICONS = {};
       PRODUCTS.forEach(function (p) { if (p.icon) { var im = new Image(); im.onload = function () { if (typeof wake === 'function') { wake(); } }; im.src = p.icon; ICONS[p.icon] = im; } });
@@ -2134,13 +2201,14 @@ button:focus-visible {
           clusters.push({ x: lc.x, y: lc.y, dots: dots, t: lc.t });
         }
         // 公開アプリ＝ロゴの花。位置はランダムな葉に頼らず、樹冠（楕円）の「固定アンカー」に置く。
-        // 中央はエンブレムが占めるので左右に2つずつ＋頂部に1つ（エンブレム画像より上）の5点配置。
+        // 中央はエンブレムが占めるので段に分けて散らす配置（点は下の anchors）。
         // → どの画面幅でも必ず等間隔で離れて並び（重なりを構造的に排除）、かつ葉の茂みの上に乗る。
-        // 2026-12-08: アプリ6本ぶん。上の段に3つ・下の段に3つ、左から右へ（並び順＝下のカードの順）。
-        // 弧1本に6つ並べるとスマホ幅で実どうしが重なるため2段にする。頂部はヘッダーに食い込まない高さに抑える。
+        // 2026-12-16: アプリ8本ぶん。上3・中2・下3の3段、左から右へ（並び順＝下のカードの順）。
+        // 弧1本に並べるとスマホ幅で実どうしが重なるため段を分ける。頂部はヘッダーに食い込まない高さに抑える。
         var anchors = [
           { ax: -0.58, ay: -0.30 }, { ax: 0.00, ay: -0.46 }, { ax: 0.58, ay: -0.30 },
-          { ax: -0.62, ay:  0.30 }, { ax: 0.00, ay:  0.18 }, { ax: 0.62, ay:  0.30 }
+          { ax: -0.30, ay:  0.00 }, { ax: 0.30, ay:  0.00 },
+          { ax: -0.62, ay:  0.32 }, { ax: 0.00, ay:  0.34 }, { ax: 0.62, ay:  0.32 }
         ];
         var nProd = Math.min(PRODUCTS.length, anchors.length);
         for (var ai = 0; ai < nProd; ai++) {
